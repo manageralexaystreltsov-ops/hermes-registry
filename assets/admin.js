@@ -162,7 +162,7 @@
   }
 
   function linkOf(no) {
-    return location.origin + R.base + "case/?no=" + encodeURIComponent(no);
+    return new URL("../case/?no=" + encodeURIComponent(no), location.href).href;
   }
 
   function clientText(item, code) {
