@@ -6,7 +6,7 @@
   window.__HERMES_LIVE__ = true;
 
   var DAY = 86400000;
-  var BASE = Date.UTC(2026, 11, 18);
+  var BASE = Date.UTC(2026, 10, 18);
   var NOW = new Date();
   var TODAY = Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
   var DAYS = Math.max(0, Math.round((TODAY - BASE) / DAY));
