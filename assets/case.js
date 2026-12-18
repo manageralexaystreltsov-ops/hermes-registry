@@ -151,8 +151,8 @@
     if (trace) story.appendChild(trace);
 
     var actions = el("div", "case-actions");
-    var pay = link("btn", "Оплатить этап", R.whatsapp(r.n, "Хочу оплатить этап по делу " + r.n + "."));
-    var wa = link("btn line", "Написать оператору", R.whatsapp(r.n));
+    var pay = link("btn", "Оплатить этап", R.whatsapp(r.n, "Хочу оплатить этап по делу " + r.n + "."), true);
+    var wa = link("btn line", "Написать оператору", R.whatsapp(r.n), true);
     actions.appendChild(pay);
     actions.appendChild(wa);
     story.appendChild(actions);
@@ -231,7 +231,7 @@
     err.hidden = true;
     box.appendChild(err);
 
-    var wa = link("wa", "не знаете код — напишите оператору", R.whatsapp(r.n));
+    var wa = link("wa", "не знаете код — напишите оператору", R.whatsapp(r.n), true);
     box.appendChild(wa);
 
     form.addEventListener("submit", function (e) {
@@ -272,7 +272,7 @@
     if (mail) { mail.textContent = cfg.email; mail.href = "mailto:" + cfg.email; }
     ["top-wa", "foot-wa"].forEach(function (id) {
       var a = document.getElementById(id);
-      if (a) a.href = R.whatsapp(no || "");
+      if (a) { a.href = R.whatsapp(no || ""); a.target = "_blank"; a.rel = "noopener"; }
     });
   }
 

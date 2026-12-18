@@ -5,6 +5,7 @@ window.HERMES = {
   address: "г. Алматы, Бостандыкский район, пр. Аль-Фараби, 77/7, офис 402",
   phone: "+7 700 123 45 67",
   wa: "77001234567",
+  tg: "hermes_registry_kz",
   email: "info@hermes-legal.kz",
   site: "hermes-legal.kz",
   jurisdiction: "Управление государственных доходов по Бостандыкскому району г. Алматы",

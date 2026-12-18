@@ -158,6 +158,9 @@
     var text = msg || (no
       ? "Здравствуйте! Пишу по делу " + no + "."
       : "Здравствуйте! Пишу по реестру «Гермес».");
+    if (cfg.tg) {
+      return "https://t.me/" + cfg.tg + (no || msg ? "?text=" + encodeURIComponent(text) : "");
+    }
     return "https://wa.me/" + (cfg.wa || "") + "?text=" + encodeURIComponent(text);
   }
 

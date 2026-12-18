@@ -301,6 +301,8 @@
     current = r;
     gateCase.textContent = r.n + " · " + r.s + " · " + r.c + " · " + R.money(r.a);
     gateWa.href = R.whatsapp(r.n, "Здравствуйте! Не знаю код доступа к делу " + r.n + " (" + r.s + ").");
+    gateWa.target = "_blank";
+    gateWa.rel = "noopener";
     codeInput.value = "";
     errEl.hidden = true;
     dlg.showModal();
@@ -347,7 +349,7 @@
     if (mail) { mail.textContent = cfg.email; mail.href = "mailto:" + cfg.email; }
     ["top-wa", "cta-wa", "foot-wa", "reg-wa"].forEach(function (id) {
       var a = document.getElementById(id);
-      if (a) a.href = R.whatsapp("");
+      if (a) { a.href = R.whatsapp(""); a.target = "_blank"; a.rel = "noopener"; }
     });
   }
 

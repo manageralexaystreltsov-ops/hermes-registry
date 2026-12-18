@@ -15,7 +15,12 @@
     ["about/", "О нас", "about"]
   ];
 
-  function wa(text) {
+  function contact(text) {
+    if (cfg.tg) {
+      var url = "https://t.me/" + cfg.tg;
+      if (text) url += "?text=" + encodeURIComponent(text);
+      return url;
+    }
     return "https://wa.me/" + (cfg.wa || "") + "?text=" + encodeURIComponent(text || "Здравствуйте! Пишу по реестру «Гермес».");
   }
 
@@ -34,7 +39,7 @@
         "</a>" +
         '<button class="nav-btn" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>' +
         '<nav class="top-nav">' + nav + "</nav>" +
-        '<a class="top-cta" href="' + wa() + '">Написать оператору</a>' +
+        '<a class="top-cta" href="' + contact() + '" target="_blank" rel="noopener">Написать оператору</a>' +
       "</div>";
 
     var navBtn = top.querySelector(".nav-btn");
@@ -90,7 +95,7 @@
           "</ul></div>" +
           "<div><h4>связь</h4><ul>" +
             '<li><a href="tel:' + String(cfg.phone || "").replace(/[^\d+]/g, "") + '">' + (cfg.phone || "") + "</a></li>" +
-            '<li><a href="' + wa() + '">WhatsApp</a></li>' +
+            '<li><a href="' + contact() + '" target="_blank" rel="noopener">Telegram</a></li>' +
             '<li><a href="mailto:' + (cfg.email || "") + '">' + (cfg.email || "") + "</a></li>" +
           "</ul></div>" +
         "</div>" +

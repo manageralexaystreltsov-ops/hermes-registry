@@ -130,7 +130,7 @@
 
     var wa = document.createElement("p");
     wa.style.marginTop = "14px";
-    wa.innerHTML = '<a class="btn" href="' + R.whatsapp("", msg) + '">отправить оператору в WhatsApp</a>';
+    wa.innerHTML = '<a class="btn" href="' + R.whatsapp("", msg) + '" target="_blank" rel="noopener">отправить оператору в Telegram</a>';
     out.querySelector(".result").appendChild(wa);
   });
 })();
