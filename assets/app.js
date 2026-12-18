@@ -48,8 +48,52 @@
     });
   }
 
-  function drawTicker() {
-    var box = document.getElementById("ticker");
+  var HC_STAGE = {
+    "Проверка адреса": 0,
+    "Запрос в банк": 1,
+    "Пакет документов": 2,
+    "Согласование выплаты": 3,
+    "Выплачено": 4,
+    "Закрыто": 4
+  };
+  var HC_NOTE = {
+    "Проверка адреса": "сверяем адрес регистрации и отделение банка",
+    "Запрос в банк": "банк подтверждает платёж и остаток по счёту",
+    "Пакет документов": "пакет документов передан в банк-партнёр",
+    "Согласование выплаты": "сумма согласована, ждём зачисления",
+    "Выплачено": "сумма зачислена на счёт клиента",
+    "Закрыто": "дело закрыто, претензий нет"
+  };
+
+  function drawHero() {
+    var live = window.REGISTRY_LIVE || [];
+    var work = live.filter(function (x) {
+      return x.st !== "Выплачено" && x.st !== "Закрыто";
+    });
+    if (!work.length) return;
+    var top = work.reduce(function (a, b) { return b.a > a.a ? b : a; }, work[0]);
+
+    var no = document.getElementById("hc-no");
+    if (!no) return;
+    no.textContent = top.n;
+    document.getElementById("hc-name").textContent = top.s + " · " + top.c;
+    document.getElementById("hc-sum").textContent = R.money(top.a);
+    document.getElementById("hc-cap").textContent =
+      top.x + " → " + top.p + " · " + R.month(top.y);
+
+    var idx = HC_STAGE[top.st] == null ? 0 : HC_STAGE[top.st];
+    document.querySelector("#hc-bar i").style.width = (20 + idx * 20) + "%";
+
+    var stages = document.querySelectorAll("#hc-stages span");
+    Array.prototype.forEach.call(stages, function (el, i) {
+      if (i < idx) el.className = "done";
+      else el.className = "";
+    });
+
+    document.getElementById("hc-pay").innerHTML = "<i></i> " + esc(HC_NOTE[top.st] || "дело в работе");
+  }
+
+  function drawTicker() {    var box = document.getElementById("ticker");
     if (!box) return;
     var items = (window.REGISTRY_PAYOUTS || {}).items || [];
     if (!items.length) return;
@@ -308,6 +352,7 @@
   }
 
   drawStats();
+  drawHero();
   drawTicker();
   drawNews();
   observe();

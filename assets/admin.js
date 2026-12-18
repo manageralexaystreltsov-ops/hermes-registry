@@ -6,6 +6,7 @@
   var AUTH = "hermes.adm";
   var GH = "hermes.gh";
   var NOTES = "hermes.notes";
+  var PINS = "hermes.pins";
   var PAGE = 50;
 
   var EX = ["Garantex", "FTX", "Bitzlato", "Bybit", "EXMO", "Cryptopia", "Binance", "WEX", "Huobi", "KuCoin", "LocalBitcoins", "OKX", "Bitfinex", "BitGrail"];
@@ -17,6 +18,7 @@
   var PATCH = mergePatch(window.REGISTRY_PATCH || {}, readJSON("hermes.patch", {}));
   var all = [];
   var notes = readJSON(NOTES, {});
+  var pins = readJSON(PINS, {});
   var editing = null;
   var page = 1;
   var q = "";
@@ -155,6 +157,23 @@
   fillSelect($("f-ex"), EX);
   fillSelect($("f-pr"), PR);
 
+  function codeOf(item) {
+    return String(pins[item.n] || "").replace(/\D/g, "") || codeFromSum(item.a);
+  }
+
+  function linkOf(no) {
+    return location.origin + R.base + "case/?no=" + encodeURIComponent(no);
+  }
+
+  function clientText(item, code) {
+    return "Здравствуйте! Ваше дело " + item.n + " в публичном реестре HERMES.\n" +
+      "Сумма: " + Math.round(item.a).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸\n" +
+      "Код доступа: " + code + "\n" +
+      "Откройте дело: " + linkOf(item.n) + "\n\n" +
+      "Введите код на странице — откроется карточка с историей, биржей и этапом. " +
+      "Код действует 30 дней, при необходимости продлим.";
+  }
+
   function openForm(item) {
     editing = item || null;
     $("adm-form").hidden = false;
@@ -173,8 +192,9 @@
     $("f-hist").value = item ? item.o : "";
     $("f-note").value = item ? notesOf(item.n) : "";
     $("adm-del").hidden = !item;
+    $("adm-copy").hidden = !item;
     $("adm-form-hint").textContent = item
-      ? "код по сумме: " + codeFromSum(item.a) + " — введите другой, чтобы сменить"
+      ? "текущий код: " + codeOf(item) + " — введите другой, чтобы сменить"
       : "";
     $("adm-form").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -226,11 +246,30 @@
 
     notes[no] = $("f-note").value.trim();
     localStorage.setItem(NOTES, JSON.stringify(notes));
+    pins[no] = code;
+    localStorage.setItem(PINS, JSON.stringify(pins));
 
     persist();
     closeForm();
     refresh();
-    msg("сохранено: " + no + " · код " + code, false);
+    msg("сохранено: " + no + " · код " + code + " — кнопка «Сообщение клиенту» в карточке дела", false);
+  });
+
+  $("adm-copy").addEventListener("click", function () {
+    if (!editing) return;
+    var text = clientText(editing, codeOf(editing));
+    function done() { msg("текст для клиента скопирован · код " + codeOf(editing), false); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { msg(text, false); }
+      document.body.removeChild(ta);
+    }
   });
 
   $("adm-del").addEventListener("click", function () {
@@ -239,6 +278,8 @@
     if (!confirm("Удалить " + no + " из реестра?")) return;
     ADDED = ADDED.filter(function (x) { return x.n !== no; });
     delete PATCH[no];
+    delete pins[no];
+    localStorage.setItem(PINS, JSON.stringify(pins));
     persist();
     closeForm();
     refresh();
