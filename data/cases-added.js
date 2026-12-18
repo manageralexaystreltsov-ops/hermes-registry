@@ -1,2 +1,2 @@
 // дела, добавленные из админки: руками не править, файл перезаписывает /admin/
-window.REGISTRY_ADDED = [];
+window.REGISTRY_ADDED=[];
