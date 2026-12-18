@@ -112,7 +112,7 @@
           <textarea id="f-hist" rows="4" placeholder="оставьте пустым — соберётся по шаблону"></textarea>
         </div>
         <div>
-          <label for="f-note">заметка (приватная, в репозиторий не уходит)</label>
+          <label for="f-note">заметка (хранится в data/admin-state.js)</label>
           <textarea id="f-note" rows="2" placeholder="телефон, договорённости, кто ведёт"></textarea>
         </div>
 
@@ -167,7 +167,7 @@
       <div class="adm-publish">
         <div>
           <h3>Публикация</h3>
-          <p>Изменения уходят в репозиторий GitHub: <code>data/cases-added.js</code> и <code>data/cases-patch.js</code>. Через минуту их подхватит сайт на Pages.</p>
+          <p>Каждое сохранение автоматически уходит в репозиторий GitHub одним коммитом: <code>data/cases-added.js</code>, <code>data/cases-patch.js</code>, <code>data/admin-state.js</code>. Через минуту изменения подхватит сайт на Pages.</p>
         </div>
         <div class="adm-gh">
           <input id="gh-owner" placeholder="владелец, напр. hermes-kz">
@@ -176,10 +176,10 @@
           <input id="gh-token" type="password" placeholder="fine-grained token, Contents: read & write">
           <div class="adm-gh-actions">
             <button class="btn line" type="button" id="gh-save">Запомнить</button>
-            <button class="btn gold" type="button" id="gh-push">Опубликовать</button>
+            <button class="btn gold" type="button" id="gh-push">Опубликовать сейчас</button>
             <button class="btn line" type="button" id="gh-dl">Скачать файлы</button>
           </div>
-          <p class="adm-hint">Токен хранится только в этом браузере. Без токена пользуйтесь «Скачать файлы» и залейте их через сайт GitHub.</p>
+          <p class="adm-hint">Токен хранится только в этом браузере. Без токена изменения остаются локально, а «Скачать файлы» выгружает их вручную.</p>
         </div>
       </div>
 
@@ -197,6 +197,7 @@
 <script src="../data/payouts.js"></script>
 <script src="../data/cases-added.js"></script>
 <script src="../data/cases-patch.js"></script>
+<script src="../data/admin-state.js"></script>
 <script src="../data/live.js"></script>
 <script src="../assets/registry.js"></script>
 <script src="../assets/chrome.js"></script>

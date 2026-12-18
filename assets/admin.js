@@ -17,8 +17,10 @@
   var ADDED = mergeAdded(window.REGISTRY_ADDED || [], readJSON("hermes.added", []));
   var PATCH = mergePatch(window.REGISTRY_PATCH || {}, readJSON("hermes.patch", {}));
   var all = [];
-  var notes = readJSON(NOTES, {});
-  var pins = readJSON(PINS, {});
+  var STATE = window.HERMES_STATE || {};
+  var notes = mergeMap(STATE.notes, readJSON(NOTES, {}));
+  var pins = mergeMap(STATE.pins, readJSON(PINS, {}));
+  var stateUpdated = STATE.updated || readJSON("hermes.state.updated", "");
   var editing = null;
   var page = 1;
   var q = "";
@@ -61,13 +63,25 @@
     return out;
   }
 
-  function persist() {
+  function mergeMap(a, b) {
+    var out = {}, k;
+    for (k in a) if (Object.prototype.hasOwnProperty.call(a, k)) out[k] = a[k];
+    for (k in b) if (Object.prototype.hasOwnProperty.call(b, k)) out[k] = b[k];
+    return out;
+  }
+
+  function persist(sync, bump) {
     window.REGISTRY_ADDED = ADDED;
     window.REGISTRY_PATCH = PATCH;
+    if (bump !== false) stateUpdated = new Date().toISOString();
     try {
       localStorage.setItem("hermes.added", JSON.stringify(ADDED));
       localStorage.setItem("hermes.patch", JSON.stringify(PATCH));
+      localStorage.setItem(NOTES, JSON.stringify(notes));
+      localStorage.setItem(PINS, JSON.stringify(pins));
+      localStorage.setItem("hermes.state.updated", stateUpdated);
     } catch (e) {}
+    if (sync !== false) scheduleSync();
   }
 
   /* ---------- вход ---------- */
@@ -80,6 +94,7 @@
     box.hidden = false;
     all = R.cases();
     render();
+    refreshFromGh();
   }
 
   $("gate-form").addEventListener("submit", function (e) {
@@ -245,9 +260,7 @@
     else ADDED.push(Object.assign({ n: no }, v));
 
     notes[no] = $("f-note").value.trim();
-    localStorage.setItem(NOTES, JSON.stringify(notes));
     pins[no] = code;
-    localStorage.setItem(PINS, JSON.stringify(pins));
 
     persist();
     closeForm();
@@ -279,7 +292,7 @@
     ADDED = ADDED.filter(function (x) { return x.n !== no; });
     delete PATCH[no];
     delete pins[no];
-    localStorage.setItem(PINS, JSON.stringify(pins));
+    delete notes[no];
     persist();
     closeForm();
     refresh();
@@ -406,6 +419,11 @@
       "window.REGISTRY_PATCH=" + JSON.stringify(PATCH) + ";\n";
   }
 
+  function stateText() {
+    return "// заметки и коды доступа из админки: файл перезаписывает /admin/\n" +
+      "window.HERMES_STATE=" + JSON.stringify({ notes: notes, pins: pins, updated: stateUpdated }) + ";\n";
+  }
+
   function b64(s) {
     var bytes = new TextEncoder().encode(s);
     var out = "";
@@ -415,61 +433,187 @@
     return btoa(out);
   }
 
-  function ghCfg() { return readJSON(GH, {}); }
+  function ghCfg() {
+    var c = readJSON(GH, {});
+    return {
+      owner: c.owner || "manageralexaystreltsov-ops",
+      repo: c.repo || "hermes-registry",
+      branch: c.branch || "main",
+      token: c.token || ""
+    };
+  }
 
   function saveGh() {
     localStorage.setItem(GH, JSON.stringify({
-      owner: $("gh-owner").value.trim(),
-      repo: $("gh-repo").value.trim(),
+      owner: $("gh-owner").value.trim() || "manageralexaystreltsov-ops",
+      repo: $("gh-repo").value.trim() || "hermes-registry",
       branch: $("gh-branch").value.trim() || "main",
       token: $("gh-token").value.trim()
     }));
     msg("реквизиты запомнены", false);
+    refreshFromGh();
   }
 
-  function putFile(path, text, message) {
+  function gh(path, opts) {
     var c = ghCfg();
-    if (!c.owner || !c.repo || !c.token) {
-      return Promise.reject(new Error("заполните владельца, репозиторий и токен"));
-    }
-    var base = "https://api.github.com/repos/" + c.owner + "/" + c.repo + "/contents/" + path;
-    var headers = {
+    var o = opts || {};
+    o.headers = {
       "Authorization": "Bearer " + c.token,
       "Accept": "application/vnd.github+json",
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-GitHub-Api-Version": "2022-11-28"
     };
-    return fetch(base + "?ref=" + encodeURIComponent(c.branch), { headers: headers })
+    o.cache = "no-store";
+    return fetch("https://api.github.com/repos/" + c.owner + "/" + c.repo + path, o)
       .then(function (r) {
-        if (r.status === 404) return null;
-        if (!r.ok) return r.json().then(function (j) { throw new Error(j.message || r.statusText); });
-        return r.json();
-      })
-      .then(function (j) {
-        var body = { message: message, content: b64(text), branch: c.branch };
-        if (j && j.sha) body.sha = j.sha;
-        return fetch(base, { method: "PUT", headers: headers, body: JSON.stringify(body) });
-      })
-      .then(function (r) {
-        if (!r.ok) return r.json().then(function (j) { throw new Error(j.message || r.statusText); });
-        return r.json();
+        if (r.ok) return r.json();
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          throw new Error(j.message || ("GitHub " + r.status));
+        });
       });
+  }
+
+  function pushAll(message) {
+    var c = ghCfg();
+    if (!c.owner || !c.repo || !c.token) return Promise.reject(new Error("не заполнены реквизиты GitHub"));
+
+    function blob(text) {
+      return gh("/git/blobs", {
+        method: "POST",
+        body: JSON.stringify({ content: b64(text), encoding: "base64" })
+      });
+    }
+
+    function once(retry) {
+      return gh("/git/ref/heads/" + encodeURIComponent(c.branch))
+        .then(function (ref) {
+          var head = ref.object.sha;
+          return Promise.all([blob(addedText()), blob(patchText()), blob(stateText())])
+            .then(function (blobs) {
+              return gh("/git/commits/" + head).then(function (commit) {
+                return gh("/git/trees", {
+                  method: "POST",
+                  body: JSON.stringify({
+                    base_tree: commit.tree.sha,
+                    tree: [
+                      { path: "data/cases-added.js", mode: "100644", type: "blob", sha: blobs[0].sha },
+                      { path: "data/cases-patch.js", mode: "100644", type: "blob", sha: blobs[1].sha },
+                      { path: "data/admin-state.js", mode: "100644", type: "blob", sha: blobs[2].sha }
+                    ]
+                  })
+                });
+              });
+            })
+            .then(function (tree) {
+              return gh("/git/commits", {
+                method: "POST",
+                body: JSON.stringify({ message: message, tree: tree.sha, parents: [head] })
+              });
+            })
+            .then(function (commit) {
+              return gh("/git/refs/heads/" + encodeURIComponent(c.branch), {
+                method: "PATCH",
+                body: JSON.stringify({ sha: commit.sha, force: false })
+              });
+            });
+        })
+        .catch(function (e) {
+          if (retry > 0 && /fast forward|failed to update|reference update/i.test(e.message)) return once(retry - 1);
+          throw e;
+        });
+    }
+
+    return once(1);
+  }
+
+  var syncTimer = null;
+  var syncing = false;
+  var pendingSync = false;
+
+  function scheduleSync() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () { syncNow(true); }, 1200);
+  }
+
+  function syncNow(silent) {
+    if (!ghCfg().token) {
+      if (!silent) msg("изменения в браузере · добавьте токен GitHub, чтобы сохранить в репозиторий", true);
+      return Promise.resolve(false);
+    }
+    if (syncing) { pendingSync = true; return Promise.resolve(false); }
+    syncing = true;
+    msg("сохраняю в GitHub…", false);
+    var m = "админка: " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+    return pushAll(m).then(function () {
+      syncing = false;
+      msg("сохранено в GitHub · сайт обновится через минуту", false);
+      if (pendingSync) { pendingSync = false; scheduleSync(); }
+      return true;
+    }).catch(function (e) {
+      syncing = false;
+      msg("ошибка GitHub: " + e.message + " · данные остались в браузере", true);
+      return false;
+    });
+  }
+
+  function pullFile(path) {
+    var c = ghCfg();
+    var headers = {
+      "Accept": "application/vnd.github.raw",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    if (c.token) headers.Authorization = "Bearer " + c.token;
+    return fetch("https://api.github.com/repos/" + c.owner + "/" + c.repo + "/contents/" + path +
+      "?ref=" + encodeURIComponent(c.branch) + "&t=" + Date.now(), { headers: headers, cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .catch(function () { return null; });
+  }
+
+  function parseFile(text, name) {
+    if (!text) return null;
+    var i = text.indexOf(name + "=");
+    if (i < 0) return null;
+    var raw = text.slice(i + name.length + 1).trim();
+    if (raw.slice(-1) === ";") raw = raw.slice(0, -1);
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+
+  function refreshFromGh() {
+    if (!ghCfg().token) return;
+    Promise.all([
+      pullFile("data/cases-added.js"),
+      pullFile("data/cases-patch.js"),
+      pullFile("data/admin-state.js")
+    ]).then(function (r) {
+      var ra = parseFile(r[0], "window.REGISTRY_ADDED");
+      var rp = parseFile(r[1], "window.REGISTRY_PATCH");
+      var rs = parseFile(r[2], "window.HERMES_STATE");
+      var changed = false;
+      if (ra) { ADDED = mergeAdded(ra, ADDED); changed = true; }
+      if (rp) { PATCH = mergePatch(rp, PATCH); changed = true; }
+      if (rs && rs.updated && String(rs.updated) > String(stateUpdated)) {
+        notes = rs.notes || {};
+        pins = rs.pins || {};
+        stateUpdated = rs.updated;
+        changed = true;
+      }
+      if (!changed) return;
+      persist(false, false);
+      all = R.cases();
+      render();
+    });
   }
 
   $("gh-save").addEventListener("click", saveGh);
 
   $("gh-push").addEventListener("click", function () {
     saveGh();
-    persist();
-    msg("отправляю…", false);
-    var m = "админка: дела и правки " + today();
-    putFile("data/cases-added.js", addedText(), m)
-      .then(function () { return putFile("data/cases-patch.js", patchText(), m); })
-      .then(function () { msg("опубликовано. Pages обновится в течение минуты", false); })
-      .catch(function (e) { msg("ошибка: " + e.message, true); });
+    persist(false);
+    syncNow(false);
   });
 
   $("gh-dl").addEventListener("click", function () {
-    [["cases-added.js", addedText()], ["cases-patch.js", patchText()]].forEach(function (f) {
+    [["cases-added.js", addedText()], ["cases-patch.js", patchText()], ["admin-state.js", stateText()]].forEach(function (f) {
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([f[1]], { type: "text/javascript;charset=utf-8" }));
       a.download = f[0];
@@ -482,8 +626,8 @@
   });
 
   var c = ghCfg();
-  $("gh-owner").value = c.owner || "";
-  $("gh-repo").value = c.repo || "";
-  $("gh-branch").value = c.branch || "main";
-  $("gh-token").value = c.token || "";
+  $("gh-owner").value = c.owner;
+  $("gh-repo").value = c.repo;
+  $("gh-branch").value = c.branch;
+  $("gh-token").value = c.token;
 })();
