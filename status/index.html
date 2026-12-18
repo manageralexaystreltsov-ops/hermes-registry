@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="status">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверить заявку — Гермес</title>
+<meta name="description" content="Проверьте статус заявки по номеру телефона. Если заявки нет — оставьте её, оператор пришлёт номер дела и код в течение часа.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">входящие обращения</div>
+    <h1>Проверить заявку</h1>
+    <p>Введите номер телефона, с которого писали или оставляли заявку. Покажем дело и статус. Если заявки ещё нет — примем её здесь.</p>
+  </div>
+</section>
+
+<main class="page narrow">
+  <div class="wrap">
+    <form class="form" id="status-form" novalidate>
+      <div>
+        <label for="phone">номер телефона</label>
+        <input id="phone" name="phone" type="tel" placeholder="+7 701 244 18 06" autocomplete="tel" required>
+      </div>
+      <div>
+        <button class="btn gold" type="submit">проверить</button>
+      </div>
+      <p class="note">Номер нужен только для поиска заявки. В публичный реестр телефоны не попадают.</p>
+    </form>
+
+    <div id="status-result" aria-live="polite"></div>
+
+    <div id="apply-box" hidden>
+      <div class="panel" style="margin-top:26px">
+        <h3>Заявки по этому номеру нет</h3>
+        <p>Оставьте короткие данные — оператор зарегистрирует дело и пришлёт номер и код доступа в течение часа.</p>
+      </div>
+      <form class="form" id="apply-form" style="margin-top:20px" novalidate>
+        <div>
+          <label for="name">имя и фамилия</label>
+          <input id="name" name="name" type="text" placeholder="Ахметова Динара" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="exchange">биржа или проект</label>
+          <select id="exchange" name="exchange">
+            <option>Garantex</option>
+            <option>FTX</option>
+            <option>WEX</option>
+            <option>Bybit</option>
+            <option>Bitzlato</option>
+            <option>Binance</option>
+            <option>OKX</option>
+            <option>Hermes Farm</option>
+            <option>другое</option>
+          </select>
+        </div>
+        <div>
+          <label for="sum">сумма, тенге</label>
+          <input id="sum" name="sum" type="text" inputmode="numeric" placeholder="18 500 000" autocomplete="off">
+        </div>
+        <div>
+          <button class="btn gold" type="submit">оставить заявку</button>
+        </div>
+        <p class="note">Отправляя заявку, вы соглашаетесь на обработку данных по <a href="../privacy/">политике приватности</a>.</p>
+      </form>
+    </div>
+
+    <div class="panel" style="margin-top:34px">
+      <h3>Что дальше</h3>
+      <p>После регистрации дело появляется в публичном реестре в день обращения. Код из четырёх цифр приходит в WhatsApp или SMS — по нему открывается карточка с историей, биржей и этапами.</p>
+      <p><a class="sec-link" href="../#registry">перейти в реестр</a></p>
+    </div>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/code-hash.js"></script>
+<script src="../data/status.js"></script>
+<script src="../data/cases-added.js"></script>
+<script src="../data/cases-patch.js"></script>
+<script src="../assets/registry.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/status-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="regulators">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регуляторы и юрисдикции — Гермес</title>
+<meta name="description" content="Регуляторный контур «Гермеса»: 44 органа в 30 юрисдикциях, 14 бирж, 10 проектов и производства по делам реестра.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">регуляторный контур</div>
+    <h1>30 юрисдикций. 44 органа. Один реестр</h1>
+    <p>Деньги не исчезают — они уходят по цепочке: биржа, проект, платёжный посредник, офшорная компания. На каждом звене есть орган, который ведёт реестр или производство. Здесь собрано, куда именно мы пишем по каждому делу.</p>
+  </div>
+</section>
+
+<main class="page">
+  <div class="wrap">
+
+    <div class="net-kpis">
+      <div><b data-net="jurisdictions">30</b><span>юрисдикций</span></div>
+      <div><b data-net="regulators">44</b><span>органа и реестра</span></div>
+      <div><b data-net="proceedings">34</b><span>активных производства</span></div>
+      <div><b data-net="exchanges">14</b><span>бирж в делах</span></div>
+      <div><b data-net="projects">10</b><span>проектов-ответчиков</span></div>
+    </div>
+
+    <div class="sec-head" style="margin-top:46px">
+      <div>
+        <div class="kicker">органы и реестры</div>
+        <h2>Куда направлены запросы</h2>
+      </div>
+      <p>Фильтр по региону и поиск по названию, стране или номеру производства. Ссылка ведёт на официальный сайт органа.</p>
+    </div>
+
+    <div class="net-tools">
+      <div class="chipbar" id="reg-chips" role="group" aria-label="Регион"></div>
+      <label class="net-search">
+        <span>поиск</span>
+        <input id="reg-q" type="search" placeholder="АРРФР, CySEC, Сейшелы" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+
+    <div class="net-count" id="reg-count" aria-live="polite"></div>
+    <div class="reg-grid" id="reg-list"></div>
+
+    <p class="net-note">Статус «производство» — орган ведёт дело или проверку; «запрос» — направлен официальный запрос, ответ ожидается; «жалоба» — подано коллективное обращение; «реестр» — орган используется как источник выписок; «закрыто» — производство завершено. Номера вида HER-2026-41xx — внутренняя нумерация обращений, они совпадают с вложениями в карточках дел.</p>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <div class="kicker">биржи</div>
+        <h2>14 площадок, где зависли средства</h2>
+      </div>
+      <p>По каждой бирже — юрисдикция, ответственный орган, номер производства и число дел в реестре.</p>
+    </div>
+
+    <div class="ex-head" aria-hidden="true">
+      <span>биржа</span><span>орган</span><span>производство</span><span>дел</span><span>статус</span>
+    </div>
+    <div class="ex-table" id="ex-list"></div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <div class="kicker">проекты</div>
+        <h2>Куда уходили деньги</h2>
+      </div>
+      <p>Домены, юрисдикции и текущее состояние. У каждого проекта есть карточка в реестре и материалы в новостях.</p>
+    </div>
+
+    <div class="pr-head" aria-hidden="true">
+      <span>проект</span><span>юрисдикция</span><span>состояние</span><span>дел</span>
+    </div>
+    <div class="pr-table" id="pr-list"></div>
+
+    <div class="panel" style="margin-top:40px">
+      <h3>Как мы проверяем орган, а не «ссылку на орган»</h3>
+      <p>По каждому органу хранится номер обращения, дата ответа и вложение в дело. Если орган не ответил, в карточке стоит «запрос» и дата повторного обращения. Ссылки ведут на официальные домены; названия компаний и номера производств сверяются с выписками, а не с сайтами проектов.</p>
+      <p><a class="sec-link" href="../scheme/">как устроена схема возврата</a></p>
+    </div>
+
+    <p class="case-note" style="padding-top:20px">Данные обновлены 18.12.2026. Часть производств ведётся параллельно в двух юрисдикциях — в реестре это отражено двумя записями по одному делу.</p>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../data/network.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/regulators.js"></script>
+</body>
+</html>

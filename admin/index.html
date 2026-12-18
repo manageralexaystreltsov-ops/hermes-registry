@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка реестра — Гермес</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">служебный вход · не публикуется</div>
+    <h1>Админка реестра</h1>
+    <p>Добавление дел, правка сумм и статусов, коды доступа, выгрузка на GitHub.</p>
+  </div>
+</section>
+
+<main class="page">
+  <div class="wrap">
+
+    <div class="adm-gate" id="adm-gate">
+      <form class="lock" id="gate-form" autocomplete="off">
+        <div class="kicker">доступ оператора</div>
+        <h1>Ключ админки</h1>
+        <p>Введите служебный ключ. Он хранится в браузере 30 дней.</p>
+        <input id="gate-key" type="password" inputmode="text" placeholder="ключ" required>
+        <button class="submit" type="submit">Войти</button>
+        <p class="err" id="gate-err" hidden>неверный ключ</p>
+      </form>
+    </div>
+
+    <div id="adm" hidden>
+
+      <div class="adm-bar">
+        <input id="adm-q" type="search" placeholder="номер дела или фамилия" autocomplete="off">
+        <select id="adm-st">
+          <option value="">все статусы</option>
+          <option>Проверка адреса</option>
+          <option>Запрос в банк</option>
+          <option>Пакет документов</option>
+          <option>Согласование выплаты</option>
+          <option>Выплачено</option>
+          <option>Закрыто</option>
+        </select>
+        <span class="adm-count" id="adm-count"></span>
+        <button class="btn gold" type="button" id="adm-new">Новое дело</button>
+      </div>
+
+      <form class="form adm-form" id="adm-form" hidden autocomplete="off">
+        <div class="adm-form-head">
+          <b id="adm-form-title">Новое дело</b>
+          <span id="adm-form-no"></span>
+          <button class="adm-x" type="button" id="adm-cancel" aria-label="Закрыть">×</button>
+        </div>
+
+        <div class="adm-grid">
+          <div>
+            <label for="f-name">фамилия и инициал</label>
+            <input id="f-name" placeholder="Журсинай К." required>
+          </div>
+          <div>
+            <label for="f-city">город</label>
+            <input id="f-city" placeholder="Алматы" required>
+          </div>
+          <div>
+            <label for="f-sum">сумма, ₸</label>
+            <input id="f-sum" type="number" min="1000000" step="100000" placeholder="18500000" required>
+          </div>
+          <div>
+            <label for="f-code">код доступа</label>
+            <input id="f-code" inputmode="numeric" maxlength="4" placeholder="4 цифры">
+          </div>
+          <div>
+            <label for="f-ex">биржа</label>
+            <select id="f-ex"></select>
+          </div>
+          <div>
+            <label for="f-pr">проект</label>
+            <select id="f-pr"></select>
+          </div>
+          <div>
+            <label for="f-st">статус</label>
+            <select id="f-st">
+              <option>Проверка адреса</option>
+              <option>Запрос в банк</option>
+              <option>Пакет документов</option>
+              <option selected>Согласование выплаты</option>
+              <option>Выплачено</option>
+              <option>Закрыто</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-date">дата в реестре</label>
+            <input id="f-date" type="date">
+          </div>
+          <div>
+            <label for="f-entry">месяц входа</label>
+            <input id="f-entry" type="month">
+          </div>
+        </div>
+
+        <div>
+          <label for="f-hist">история дела (публичная)</label>
+          <textarea id="f-hist" rows="4" placeholder="оставьте пустым — соберётся по шаблону"></textarea>
+        </div>
+        <div>
+          <label for="f-note">заметка (приватная, в репозиторий не уходит)</label>
+          <textarea id="f-note" rows="2" placeholder="телефон, договорённости, кто ведёт"></textarea>
+        </div>
+
+        <div class="adm-form-actions">
+          <button class="btn gold" type="submit">Сохранить</button>
+          <button class="btn line" type="button" id="adm-del">Удалить</button>
+          <span class="adm-hint" id="adm-form-hint"></span>
+        </div>
+      </form>
+
+      <div class="adm-bulk" id="adm-bulk" hidden>
+        <span id="adm-sel">выбрано 0</span>
+        <select id="adm-bulk-st">
+          <option value="">сменить статус на…</option>
+          <option>Проверка адреса</option>
+          <option>Запрос в банк</option>
+          <option>Пакет документов</option>
+          <option>Согласование выплаты</option>
+          <option>Выплачено</option>
+          <option>Закрыто</option>
+        </select>
+        <button class="btn line" type="button" id="adm-bulk-go">Применить</button>
+      </div>
+
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="adm-all" aria-label="Выбрать все"></th>
+              <th>номер</th>
+              <th>имя</th>
+              <th>город</th>
+              <th class="num">сумма</th>
+              <th>статус</th>
+              <th>дата</th>
+              <th>источник</th>
+            </tr>
+          </thead>
+          <tbody id="adm-body"></tbody>
+        </table>
+      </div>
+
+      <div class="adm-pager">
+        <button class="btn line" type="button" id="adm-prev">←</button>
+        <span id="adm-page"></span>
+        <button class="btn line" type="button" id="adm-next">→</button>
+      </div>
+
+      <div class="adm-msg" id="adm-msg" hidden></div>
+
+      <div class="adm-publish">
+        <div>
+          <h3>Публикация</h3>
+          <p>Изменения уходят в репозиторий GitHub: <code>data/cases-added.js</code> и <code>data/cases-patch.js</code>. Через минуту их подхватит сайт на Pages.</p>
+        </div>
+        <div class="adm-gh">
+          <input id="gh-owner" placeholder="владелец, напр. hermes-kz">
+          <input id="gh-repo" placeholder="репозиторий, напр. reestr">
+          <input id="gh-branch" placeholder="ветка (main)">
+          <input id="gh-token" type="password" placeholder="fine-grained token, Contents: read & write">
+          <div class="adm-gh-actions">
+            <button class="btn line" type="button" id="gh-save">Запомнить</button>
+            <button class="btn gold" type="button" id="gh-push">Опубликовать</button>
+            <button class="btn line" type="button" id="gh-dl">Скачать файлы</button>
+          </div>
+          <p class="adm-hint">Токен хранится только в этом браузере. Без токена пользуйтесь «Скачать файлы» и залейте их через сайт GitHub.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/code-hash.js"></script>
+<script src="../data/manifest.js"></script>
+<script src="../data/stats.js"></script>
+<script src="../data/news.js"></script>
+<script src="../data/payouts.js"></script>
+<script src="../data/cases-added.js"></script>
+<script src="../data/cases-patch.js"></script>
+<script src="../data/live.js"></script>
+<script src="../assets/registry.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>

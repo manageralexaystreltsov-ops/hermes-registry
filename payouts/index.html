@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="payouts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лента выплат — Гермес</title>
+<meta name="description" content="Выплаты клиентам «Гермеса» за последние 20 дней: города, суммы, проекты.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">публичная лента</div>
+    <h1>Кому уже выплатили</h1>
+    <p>40 последних зачислений за 20 дней. Имена сокращены, суммы округлены — как в реестре.</p>
+  </div>
+</section>
+
+<main class="page">
+  <div class="wrap">
+    <div class="stats" id="pay-stats"></div>
+
+    <div class="pay-strip">
+      <figure>
+        <img src="../assets/img/pay/p1.jpg" alt="Выдача в отделении банка-партнёра" loading="lazy">
+        <figcaption>выдача в отделении · Алматы</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/pay/p2.jpg" alt="Пересчёт суммы в кассе" loading="lazy">
+        <figcaption>пересчёт в кассе · Алматы</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/pay/p3.jpg" alt="Клиент с картой после зачисления" loading="lazy">
+        <figcaption>карта клиента · Астана</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/pay/p4.jpg" alt="Подписание документов о выплате" loading="lazy">
+        <figcaption>подписание выплаты · Шымкент</figcaption>
+      </figure>
+    </div>
+
+    <div class="pay-list" id="pay-list" aria-live="polite"></div>
+    <p class="case-note" style="padding-top:20px">Слева — инициалы получателя. Снимки — из архива офиса: выдача в отделениях банка-партнёра, декабрь 2026.</p>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../data/payouts.js"></script>
+<script src="../data/cases-added.js"></script>
+<script src="../data/cases-patch.js"></script>
+<script src="../data/live.js"></script>
+<script src="../assets/registry.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/payouts.js"></script>
+</body>
+</html>

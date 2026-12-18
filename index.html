@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гермес — возврат средств, потерянных на биржах</title>
+<meta name="description" content="Публичный реестр дел «Гермес»: суммы, биржи, статусы и выплаты. 1 240 дел, 77 млрд тенге возвращено.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="mark">Г</span>
+      <span><b>Гермес</b><small>возврат средств · реестр дел</small></span>
+    </a>
+    <button class="nav-btn" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="top-nav">
+      <a href="#registry" aria-current="page">Реестр</a>
+      <a href="payouts/">Выплаты</a>
+      <a href="news/">Новости</a>
+      <a href="scheme/">Схема</a>
+      <a href="docs/">Документы</a>
+      <a href="verify/">Проверка</a>
+      <a href="about/">О нас</a>
+    </nav>
+    <a class="top-cta" id="top-wa" href="#registry">Написать оператору</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">ТОО «HERMES LEGAL GROUP» · Алматы</div>
+      <h1>Возвращаем деньги, потерянные <em>на биржах</em></h1>
+      <p class="sub">Garantex, FTX, WEX, Bybit, Bitzlato, Hermes Farm. Собираем доказательства, ведём дело через банк-партнёр и возвращаем средства на счёт клиента. Каждое дело — в публичном реестре.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#registry">Найти своё дело</a>
+        <a class="btn ghost" href="status/">Проверить заявку</a>
+      </div>
+      <div class="hero-facts">
+        <span><b>с 2023</b> года</span>
+        <span><b data-live-cases>1 240</b> дел в реестре</span>
+        <span><b data-live-returned>77,3 млрд ₸</b> возвращено</span>
+        <span><b data-live-avg>31 день</b> средний срок</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-top">
+        <span>дело в работе</span>
+        <span>обновлено сегодня</span>
+      </div>
+      <div class="hc-no">KZ-2026-45612</div>
+      <div class="hc-name">Ахметова Д. · Алматы</div>
+      <div class="hc-sum">18,5 млн ₸</div>
+      <div class="hc-cap">Garantex → Hermes Farm · ноябрь 2024</div>
+      <div class="hc-bar"><i></i></div>
+      <div class="hc-stages">
+        <span class="done">проверка</span>
+        <span class="done">банк</span>
+        <span class="done">документы</span>
+        <span>согласование</span>
+        <span>выплата</span>
+      </div>
+      <div class="hc-pay"><i></i> пакет документов передан в банк-партнёр</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Последние выплаты">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<section class="section tight" aria-label="Сводка по реестру">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b data-stat="returned" data-format="money">—</b><span>возвращено клиентам</span><small>за всё время работы</small></div>
+      <div class="stat"><b data-stat="cases" data-format="group">—</b><span>дел в реестре</span><small>включая закрытые</small></div>
+      <div class="stat"><b data-stat="payouts30" data-format="group">—</b><span>выплат за месяц</span><small>на 18.12.2026</small></div>
+      <div class="stat"><b data-stat="avgTerm" data-format="group">—</b><span>средний срок, дней</span><small>от заявки до зачисления</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">порядок работы</div>
+        <h2>Четыре шага до денег на счёте</h2>
+      </div>
+      <p>Без предоплаты за «проверку». Комиссия — только после зачисления, по договору. <a class="sec-link" href="scheme/">полная схема</a></p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Заявка и номер дела</h3>
+        <p>Оставляете номер телефона или пишете оператору. Дело получает номер KZ-2026-XXXXX и появляется в реестре в день обращения.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Сбор доказательств</h3>
+        <p>Выписки банка, история биржи, txid, переписка с проектом. Юрист восстанавливает цепочку: банк → биржа → адрес проекта.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Банк-партнёр</h3>
+        <p>Пакет уходит на подтверждение остатка и истории операций. Статус дела меняется в реестре на каждом этапе.</p>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <h3>Выплата</h3>
+        <p>Деньги приходят на карту или счёт. Дело остаётся в реестре со статусом «Выплачено» и датой зачисления.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="net-band" id="network">
+  <div class="wrap">
+    <div class="kicker">регуляторный контур</div>
+    <h2>Деньги ищут не в поддержке. Их ищут в реестрах</h2>
+    <p class="lead">По каждому делу видно, куда направлен запрос: АРРФР, FIU Эстонии, CySEC, FSA Сейшел, SEC, реестр кредиторов. 44 органа в 30 юрисдикциях — и номер обращения по каждому.</p>
+    <div class="jur-grid">
+      <div class="jur"><b>6</b><span>Казахстан</span><p>АРРФР, АФМ, Нацбанк, Генпрокуратура, суды, Адилет</p></div>
+      <div class="jur"><b>6</b><span>СНГ</span><p>Банк России, АС Москвы, НАПП, НБГ, ЦБ Армении</p></div>
+      <div class="jur"><b>6</b><span>США и Канада</span><p>SEC, CFTC, FinCEN, DOJ, Delaware, FINTRAC</p></div>
+      <div class="jur"><b>11</b><span>Европа</span><p>FCA, CySEC, FINMA, BaFin, FIU Estonia, AFM, AMF</p></div>
+      <div class="jur"><b>5</b><span>Азия</span><p>MAS, SFC Гонконга, FSA Японии, FSC Кореи, SPK</p></div>
+      <div class="jur"><b>9</b><span>Офшоры</span><p>FSA Сейшел, VARA, BVI, CIMA, Панама, Маврикий</p></div>
+    </div>
+    <div class="net-band-actions">
+      <a class="btn gold" href="regulators/">Регуляторы, биржи и проекты</a>
+      <a class="btn ghost" href="scheme/">Как устроена схема</a>
+    </div>
+  </div>
+</section>
+
+<section class="section paper2" id="registry">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">публичный реестр</div>
+        <h2>Найдите своё дело</h2>
+      </div>
+      <p>Поиск по номеру или фамилии. Доступ к карточке — по четырёхзначному коду из сообщения оператора.</p>
+    </div>
+
+    <div class="registry-shell reveal">
+      <div class="reg-tools">
+        <div class="field">
+          <label for="q">поиск по реестру</label>
+          <input id="q" type="search" placeholder="KZ-2026-45612 или Ахметова" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="hint" id="found" aria-live="polite"></div>
+      </div>
+
+      <div class="reg-head" aria-hidden="true">
+        <span>дело</span>
+        <span>клиент</span>
+        <span>город</span>
+        <span style="text-align:right">сумма</span>
+        <span>статус</span>
+        <span style="text-align:right">дата</span>
+      </div>
+      <div id="rows"></div>
+      <div class="empty" id="empty" hidden></div>
+      <nav class="pager" id="pager" aria-label="Страницы реестра"></nav>
+      <div class="reg-note">
+        <span>В публичном списке: номер, сокращённое имя, город, округлённая сумма и статус.</span>
+        <a id="reg-wa" href="#registry">не нашли себя — напишите оператору</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">новости и разборы</div>
+        <h2>Что происходит с биржами</h2>
+      </div>
+      <a class="sec-link" href="news/">все материалы</a>
+    </div>
+    <div class="news-grid" id="news-grid"></div>
+  </div>
+</section>
+
+<section class="section paper2" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">отзывы клиентов</div>
+        <h2>Кому уже вернули</h2>
+      </div>
+      <a class="sec-link" href="payouts/">лента выплат</a>
+    </div>
+    <div class="reviews reveal">
+      <div class="review">
+        <img src="assets/img/clients/c12.jpg" alt="Сакенов К." loading="lazy">
+        <div>
+          <p class="q">«Вложил 118 млн через Binance в Solaris Trade. Проект обещал 9% в месяц, а через полгода просто отключил кабинет. В „Гермесе“ собрали историю кошелька и выписку, дело появилось в реестре на следующий день. Вернули 107 млн — почти всё».</p>
+          <div class="who">Сакенов К.<span>Костанай · дело KZ-2026-44194</span></div>
+          <span class="paid">выплачено 107 млн ₸</span>
+        </div>
+      </div>
+      <div class="review">
+        <img src="assets/img/clients/c26.jpg" alt="Токтаров И." loading="lazy">
+        <div>
+          <p class="q">«Три миллиарда с лишним зависли на Bitzlato. Думал, это навсегда: биржа закрылась, чаты замолчали. Оператор попросил txid и выписку, остальное сделали юристы. 3,36 млрд вернули за 34 дня».</p>
+          <div class="who">Токтаров И.<span>Темиртау · дело KZ-2026-45308</span></div>
+          <span class="paid">выплачено 3,36 млрд ₸</span>
+        </div>
+      </div>
+      <div class="review">
+        <img src="assets/img/clients/c51.jpg" alt="Калиев И." loading="lazy">
+        <div>
+          <p class="q">«Главное — видно, на каком этапе дело. Заходишь по коду, смотришь статус, не надо никого дёргать. Когда пакет ушёл в банк, пришло сообщение. Ещё через две недели — деньги на счёт».</p>
+          <div class="who">Калиев И.<span>Астана · дело KZ-2026-45437</span></div>
+          <span class="paid">выплачено 274 млн ₸</span>
+        </div>
+      </div>
+      <div class="review">
+        <img src="assets/img/clients/c68.jpg" alt="Кожанов Р." loading="lazy">
+        <div>
+          <p class="q">«История с Hermes Farm: 24 млн завели через Binance, проект обещал 13% в месяц. Через год сайт исчез. В „Гермесе“ нашли договор и переписку, подали пакет. Получил 21,8 млн. Спасибо, что не бросили».</p>
+          <div class="who">Кожанов Р.<span>Алматы · дело KZ-2026-45077</span></div>
+          <span class="paid">выплачено 21,8 млн ₸</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">кто ведёт дела</div>
+        <h2>Операторы и юристы</h2>
+      </div>
+      <p>Каждое дело закреплено за оператором. Фамилию и телефон видно в карточке дела.</p>
+    </div>
+    <div class="team reveal">
+      <div class="member">
+        <div class="ph"><img src="assets/img/team/t8.jpg" alt="Данияр Ахметжанов" loading="lazy"></div>
+        <b>Данияр Ахметжанов</b>
+        <span>управляющий партнёр</span>
+      </div>
+      <div class="member">
+        <div class="ph"><img src="assets/img/team/t14.jpg" alt="Асель Нурланова" loading="lazy"></div>
+        <b>Асель Нурланова</b>
+        <span>старший юрист</span>
+      </div>
+      <div class="member">
+        <div class="ph"><img src="assets/img/team/t22.jpg" alt="Ерлан Сатыбалдиев" loading="lazy"></div>
+        <b>Ерлан Сатыбалдиев</b>
+        <span>финансовый директор</span>
+      </div>
+      <div class="member">
+        <div class="ph"><img src="assets/img/team/t41.jpg" alt="Мадина Жакупова" loading="lazy"></div>
+        <b>Мадина Жакупова</b>
+        <span>оператор реестра</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Вас ещё нет в реестре?</h2>
+      <p>Оставьте номер телефона — оператор пришлёт номер дела и код доступа в течение часа.</p>
+    </div>
+    <div class="actions">
+      <a class="btn gold" href="status/">Оставить заявку</a>
+      <a class="btn ghost" id="cta-wa" href="#">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="mark">Г</span>
+          <span><b>Гермес</b><small>возврат средств</small></span>
+        </a>
+        <p>ТОО «HERMES LEGAL GROUP»<br>БИН 230440029184</p>
+        <p>г. Алматы, пр. Аль-Фараби, 77/7,<br>офис 402</p>
+        <p>пн–сб, 09:00–20:00</p>
+      </div>
+      <div>
+        <h4>реестр</h4>
+        <ul>
+          <li><a href="#registry">Все дела</a></li>
+          <li><a href="payouts/">Лента выплат</a></li>
+          <li><a href="status/">Проверить заявку</a></li>
+          <li><a href="verify/">Проверка документа</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>компания</h4>
+        <ul>
+          <li><a href="about/">О нас</a></li>
+          <li><a href="scheme/">Схема работы</a></li>
+          <li><a href="regulators/">Регуляторы</a></li>
+          <li><a href="news/">Новости</a></li>
+          <li><a href="docs/">Документы</a></li>
+          <li><a href="legal/">Оферта</a></li>
+          <li><a href="privacy/">Приватность</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>связь</h4>
+        <ul>
+          <li><a id="foot-phone" href="#">+7 700 123 45 67</a></li>
+          <li><a id="foot-wa" href="#">WhatsApp</a></li>
+          <li><a id="foot-mail" href="#">info@hermes-legal.kz</a></li>
+          <li><a href="404.html">404</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2023–2026 ТОО «HERMES LEGAL GROUP». Реестр обновлён 18.12.2026.</span>
+      <span>Суммы в реестре округлены. Не является публичной офертой, кроме раздела «Оферта».</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="gate" id="gate" aria-labelledby="gate-title">
+  <div class="body">
+    <button class="x" type="button" aria-label="закрыть">×</button>
+    <div class="kicker">доступ к делу</div>
+    <h2 id="gate-title">Дело защищено</h2>
+    <div class="case-no" id="gate-case"></div>
+    <form id="gate-form" method="dialog">
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="0000" aria-label="код доступа">
+      <p class="err" id="gate-err" hidden></p>
+      <button class="submit" type="submit">открыть дело</button>
+    </form>
+    <a class="wa" id="gate-wa" href="#">не знаете код — напишите оператору</a>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><i></i><span id="toast-text"></span></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/code-hash.js"></script>
+<script src="data/manifest.js"></script>
+<script src="data/stats.js"></script>
+<script src="data/news.js"></script>
+<script src="data/payouts.js"></script>
+<script src="data/cases-added.js"></script>
+<script src="data/cases-patch.js"></script>
+<script src="data/live.js"></script>
+<script src="assets/registry.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="verify">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка документа — Гермес</title>
+<meta name="description" content="Проверьте подлинность документа «Гермеса» по номеру или QR: дело, дата выдачи и статус.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">публичная проверка</div>
+    <h1>Документ подлинный?</h1>
+    <p>Введите номер документа или номер дела. Проверка идёт по реестру, код доступа не нужен.</p>
+  </div>
+</section>
+
+<main class="page narrow">
+  <div class="wrap">
+    <form class="form" id="verify-form" novalidate>
+      <div>
+        <label for="doc">номер документа или дела</label>
+        <input id="doc" name="doc" type="text" placeholder="ГР-2026-101239 или KZ-2026-45612" autocomplete="off" spellcheck="false" required>
+      </div>
+      <div>
+        <button class="btn gold" type="submit">проверить</button>
+      </div>
+      <p class="note">Номер напечатан на документе и закодирован в QR. Пример: ГР-2026-101239.</p>
+    </form>
+
+    <div id="verify-result" aria-live="polite"></div>
+
+    <div class="panel" style="margin-top:34px">
+      <h3>Что показывает проверка</h3>
+      <p>Номер документа, дело, дату выдачи и статус на момент проверки. Если номер не найден — документ не выдавался «Гермесом» либо номер введён с ошибкой.</p>
+      <p>Сумма и данные клиента в проверке не раскрываются: для этого нужен код доступа к делу.</p>
+    </div>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../data/docs.js"></script>
+<script src="../data/manifest.js"></script>
+<script src="../data/cases-added.js"></script>
+<script src="../data/cases-patch.js"></script>
+<script src="../assets/registry.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/verify-form.js"></script>
+</body>
+</html>

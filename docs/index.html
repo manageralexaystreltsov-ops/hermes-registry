@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документы — Гермес</title>
+<meta name="description" content="Какие документы «Гермес» оформляет по делу: договор, доверенность, выписка из реестра с QR, соглашение о возврате и акт зачисления.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">документы по делу</div>
+    <h1>Бумаги, которые решают дело</h1>
+    <p>Каждый этап подтверждён документом. Выписку из реестра можно проверить по номеру или QR — без кода доступа и без звонка оператору.</p>
+  </div>
+</section>
+
+<main class="page">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Что оформляет «Гермес»</h2>
+      <p class="lead">Пакет собирается под конкретную биржу и проект. Ниже — полный набор; в деле остаются копии, оригиналы выдаются оператором или уходят в банк-партнёр.</p>
+    </div>
+
+    <div class="facts">
+      <div><dt>договор</dt><dd>об оказании услуг</dd></div>
+      <div><dt>доверенность</dt><dd>на юриста</dd></div>
+      <div><dt>выписка</dt><dd>из реестра, с QR</dd></div>
+      <div><dt>сверка</dt><dd>с банком-партнёром</dd></div>
+      <div><dt>соглашение</dt><dd>о возврате средств</dd></div>
+      <div><dt>акт</dt><dd>зачисления суммы</dd></div>
+    </div>
+
+    <div class="panel">
+      <h3>Что подготовить клиенту</h3>
+      <ul class="checklist">
+        <li>Удостоверение личности и ИИН — для договора и доверенности.</li>
+        <li>Выписка банка за период ввода средств: дата, сумма, получатель.</li>
+        <li>Скриншоты личного кабинета биржи: баланс, история выводов, txid.</li>
+        <li>Переписка с проектом: чат, письма, обещания выплат.</li>
+        <li>Реквизиты для зачисления — карта или счёт на своё имя.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Свидетельство и лицензия</h3>
+      <p>ТОО «HERMES LEGAL GROUP», БИН 230440029184. Зарегистрировано 14 апреля 2023 года Управлением государственных доходов по Бостандыкскому району г. Алматы. Лицензия АРРФР № KZ-994821 от 10.01.2024 на проведение операций по возврату активов.</p>
+      <p><a class="sec-link" href="../assets/doc/svidetelstvo.pdf" target="_blank" rel="noopener">открыть свидетельство</a></p>
+      <p><a href="../about/#proof">реквизиты и скан — на странице компании</a></p>
+    </div>
+
+    <div class="panel">
+      <h3>Как проверить документ</h3>
+      <p>На каждом документе стоит номер вида <b>ГР-2026-101239</b> и QR-код. Номер ведёт на публичную страницу проверки: она показывает дело, дату и статус. Подделанный номер не найдётся.</p>
+      <p><a class="sec-link" href="../verify/">открыть проверку документа</a></p>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <div>
+        <div class="kicker">последние выданные</div>
+        <h2>Свежие документы реестра</h2>
+      </div>
+      <a class="sec-link" href="../verify/">проверить свой</a>
+    </div>
+
+    <div class="doc-table" id="doc-list" aria-live="polite"></div>
+    <p class="case-note" style="padding-top:16px">Показаны шесть последних документов. Всего в реестре 1 240 выписок — по одной на дело.</p>
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../data/docs.js"></script>
+<script src="../data/cases-added.js"></script>
+<script src="../data/cases-patch.js"></script>
+<script src="../assets/registry.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/docs-page.js"></script>
+</body>
+</html>

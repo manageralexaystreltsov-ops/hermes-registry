@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-page="scheme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Схема возврата — Гермес</title>
+<meta name="description" content="Как «Гермес» возвращает деньги с бирж: шесть этапов, роли, совет операции из десяти специалистов, документы и экономика сделки.">
+<meta name="theme-color" content="#0b2019">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header id="site-top"></header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="kicker">схема работы</div>
+    <h1>Шесть этапов от выписки до зачисления</h1>
+    <p>Возврат — это не «заявка в поддержку». Это цепочка доказательств, претензий и производств в нескольких юрисдикциях. Ниже — как она устроена внутри и кто за что отвечает.</p>
+  </div>
+</section>
+
+<main class="page">
+  <div class="wrap">
+
+    <div class="prose" style="max-width:800px">
+      <p class="lead">Клиент видит три вещи: номер дела, статус и сумму. За ними стоят запросы в банки, выписки из офшорных реестров, ответы регуляторов и, если нужно, суд. Схема одинаковая для всех дел — отличается только юрисдикция ответчика.</p>
+    </div>
+
+    <div class="panel" style="margin-top:26px">
+      <h3>Оператор схемы</h3>
+      <p><span data-cfg="legal"></span>, БИН <span data-cfg="bin"></span>. Зарегистрировано <span data-cfg="registered"></span> в Алматы. Лицензия <span data-cfg="licensor"></span> <span data-cfg="license"></span> на проведение операций по возврату активов.</p>
+      <p><a class="sec-link" href="../about/#proof">свидетельство и реквизиты</a></p>
+    </div>
+
+    <div class="net-kpis" style="margin-top:30px">
+      <div><b data-net="jurisdictions">30</b><span>юрисдикций</span></div>
+      <div><b data-net="regulators">44</b><span>органа и реестра</span></div>
+      <div><b data-net="exchanges">14</b><span>бирж в делах</span></div>
+      <div><b data-net="projects">10</b><span>проектов-ответчиков</span></div>
+      <div><b data-net="regulatorCases">1 240</b><span>дел в сети</span></div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="fl-top"><span class="fl-n">01</span><span class="fl-time">1–3 дня</span></div>
+        <h3>Проверка и оценка</h3>
+        <p>Собираем выписки, txid, скриншоты кабинета. Определяем, куда ушли деньги: биржа, проект, платёжный посредник. На этом этапе отсеиваются дела без перспективы.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fl-top"><span class="fl-n">02</span><span class="fl-time">3–10 дней</span></div>
+        <h3>Пакет доказательств</h3>
+        <p>Форензик-отчёт, перевод документов, нотариальное заверение. Цепочка «банк → биржа → адрес проекта» фиксируется так, чтобы её принял суд или регулятор.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fl-top"><span class="fl-n">03</span><span class="fl-time">2–4 недели</span></div>
+        <h3>Претензия и запросы</h3>
+        <p>Претензия бирже и проекту, официальные запросы в банк-партнёр, платёжного агента и регулятора. Каждому обращению присваивается номер HER-2026-XXXX.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fl-top"><span class="fl-n">04</span><span class="fl-time">4–10 недель</span></div>
+        <h3>Производство</h3>
+        <p>АРРФР, CySEC, FSA Сейшел, SEC или суд. Параллельно — включение в реестр кредиторов при банкротстве биржи. Это самый длинный этап.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fl-top"><span class="fl-n">05</span><span class="fl-time">5–10 дней</span></div>
+        <h3>Соглашение о возврате</h3>
+        <p>Фиксируем сумму, комиссию и график. Клиент подписывает соглашение, банк-партнёр подтверждает остаток к зачислению.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fl-top"><span class="fl-n">06</span><span class="fl-time">3–7 дней</span></div>
+        <h3>Выплата</h3>
+        <p>Зачисление на карту или счёт, акт, смена статуса в реестре на «Выплачено». Документ с QR остаётся у клиента.</p>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <div class="kicker">роли</div>
+        <h2>Кто ведёт дело</h2>
+      </div>
+      <p>Один оператор — одна точка связи. Остальные подключаются по юрисдикции ответчика.</p>
+    </div>
+
+    <div class="role-grid">
+      <div class="role"><b>Оператор</b><span>связь с клиентом, статусы, код доступа</span><p>Ведёт дело от заявки до выплаты. Отвечает в WhatsApp в рабочие часы.</p></div>
+      <div class="role"><b>Юрист по цессии</b><span>договор, уступка, реестр кредиторов</span><p>Оформляет права требования и включает клиента в очередь кредиторов.</p></div>
+      <div class="role"><b>Форензик</b><span>трассировка платежей</span><p>Строит цепочку движения средств и готовит отчёт для суда.</p></div>
+      <div class="role"><b>Офшорный юрист</b><span>Сейшелы, BVI, Панама, Кипр</span><p>Раскрывает бенефициаров и подаёт обеспечительные меры.</p></div>
+      <div class="role"><b>Судебный представитель</b><span>СМАЭС, арбитраж, апелляция</span><p>Ведёт иск и исполнительное производство в стране ответчика.</p></div>
+      <div class="role"><b>Банк-партнёр</b><span>сверка и зачисление</span><p>Подтверждает остаток и проводит выплату на счёт клиента.</p></div>
+    </div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <div class="kicker">совет операции</div>
+        <h2>Десять специалистов на десять юрисдикций</h2>
+      </div>
+      <p>Совет собирается под конкретное дело. В карточке клиента видны только инициалы и город — полные имена здесь.</p>
+    </div>
+
+    <div class="council-grid" id="council"></div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <div class="kicker">экономика</div>
+        <h2>Сколько стоит возврат</h2>
+      </div>
+      <p>Предоплаты нет. Комиссия удерживается только из возвращённой суммы.</p>
+    </div>
+
+    <div class="econ">
+      <div class="econ-row"><span>до 50 млн ₸</span><b>18%</b><small>от суммы возврата</small></div>
+      <div class="econ-row"><span>50–500 млн ₸</span><b>15%</b><small>от суммы возврата</small></div>
+      <div class="econ-row"><span>свыше 500 млн ₸</span><b>12%</b><small>от суммы возврата</small></div>
+      <div class="econ-row"><span>возврата нет</span><b>0 ₸</b><small>комиссия не начисляется</small></div>
+    </div>
+
+    <div class="panel" style="margin-top:26px">
+      <h3>Пример</h3>
+      <p>Дело на 97,3 млн тенге, биржа WEX, ответчик — офшорная компания на BVI. Комиссия 15% — 14,6 млн. Клиент получает 82,7 млн на счёт в Halyk Bank. Срок по реестру — 41 день, из них 28 дней заняло производство в реестре кредиторов.</p>
+      <p><a class="sec-link" href="../docs/">какие документы оформляются</a></p>
+    </div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <div class="kicker">банки-партнёры</div>
+        <h2>Через кого проходят выплаты</h2>
+      </div>
+      <p>Все выплаты идут через банки второго уровня Казахстана. Сверка — до подписания соглашения.</p>
+    </div>
+
+    <div class="partners" id="partners"></div>
+
+    <div class="cta-box">
+      <div>
+        <div class="kicker">начать</div>
+        <h2>Проверим ваше дело бесплатно</h2>
+        <p>Пришлите выписку и номер транзакции — оператор скажет, есть ли перспектива, и присвоит номер дела.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn gold" href="../status/">Проверить заявку</a>
+        <a class="btn ghost" href="../#registry">Найти дело в реестре</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer id="site-foot"></footer>
+
+<script src="../assets/config.js"></script>
+<script src="../data/network.js"></script>
+<script src="../assets/chrome.js"></script>
+<script src="../assets/scheme.js"></script>
+</body>
+</html>

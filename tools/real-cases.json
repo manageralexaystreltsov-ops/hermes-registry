@@ -1,0 +1,80 @@
+{
+  "_comment": "Реальные дела. Поля: fullName, name (как в реестре), city, phone, amountExact, status, date (день, когда клиенту написали), code (опционально), note, payout, exchange, project, invested, article, story (опционально).",
+  "cases": [
+    {
+      "fullName": "Ахметова Динара Сериковна",
+      "name": "Ахметова Д.",
+      "city": "Алматы",
+      "phone": "+7 701 244 18 06",
+      "amountExact": 18473265,
+      "status": "Пакет документов",
+      "date": "2026-12-18",
+      "note": "Пришла с WhatsApp, договор займа от 12.03.2025.",
+      "payout": null,
+      "exchange": "Garantex",
+      "project": "Hermes Farm",
+      "invested": "2024-11",
+      "article": "hermes-farm"
+    },
+    {
+      "fullName": "Кенжебаев Ерлан Маратович",
+      "name": "Кенжебаев Е.",
+      "city": "Астана",
+      "phone": "+7 705 918 42 77",
+      "amountExact": 267053417,
+      "status": "Запрос в банк",
+      "date": "2026-12-17",
+      "note": "Второе обращение, первое закрыто в 2024.",
+      "payout": null,
+      "exchange": "FTX",
+      "project": "Aurum Capital",
+      "invested": "2023-06",
+      "article": "ftx-payments"
+    },
+    {
+      "fullName": "Смагулова Айгуль Нурлановна",
+      "name": "Смагулова А.",
+      "city": "Шымкент",
+      "phone": "+7 777 306 55 19",
+      "amountExact": 97346821,
+      "status": "Согласование выплаты",
+      "date": "2026-12-16",
+      "note": "Ответчик — ТОО, юрист подключён 15.12.",
+      "payout": null,
+      "exchange": "Bybit",
+      "project": "TonStake",
+      "invested": "2024-03",
+      "article": "tonstake"
+    },
+    {
+      "fullName": "Оспанов Тимур Кайратович",
+      "name": "Оспанов Т.",
+      "city": "Караганда",
+      "phone": "+7 702 774 09 31",
+      "amountExact": 341287902,
+      "status": "Выплачено",
+      "date": "2026-12-14",
+      "note": "Выплата прошла, клиент подтвердил получение.",
+      "payout": "2026-12-17",
+      "exchange": "WEX",
+      "project": "KazMining",
+      "invested": "2023-09",
+      "article": "wex-liquidation"
+    },
+    {
+      "fullName": "Жумабаева Мадина Ержановна",
+      "name": "Жумабаева М.",
+      "city": "Актобе",
+      "phone": "+7 747 512 63 08",
+      "amountExact": 1285634718,
+      "status": "Проверка адреса",
+      "date": "2026-12-12",
+      "note": "Ждём справку из банка.",
+      "payout": null,
+      "exchange": "Garantex",
+      "project": "Steppe Mining",
+      "invested": "2024-08",
+      "article": "garantex-freeze"
+    }
+  ]
+}
