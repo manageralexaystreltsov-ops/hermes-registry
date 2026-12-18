@@ -1,2 +1,2 @@
 // правки дел из админки: руками не править, файл перезаписывает /admin/
-window.REGISTRY_PATCH = {};
+window.REGISTRY_PATCH={};
