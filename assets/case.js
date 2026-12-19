@@ -118,7 +118,7 @@
     var grid = el("dl", "case-grid");
     grid.appendChild(field("клиент", r.s));
     grid.appendChild(field("город", r.c));
-    grid.appendChild(field("сумма", R.money(r.a), true));
+    grid.appendChild(field("сумма", R.exact(r.a), true));
     grid.appendChild(field("дата регистрации", R.date(r.d), true));
     grid.appendChild(field("биржа", r.x));
     grid.appendChild(field("проект", r.p));
@@ -201,7 +201,7 @@
     body.appendChild(docs);
     state.appendChild(body);
 
-    state.appendChild(el("p", "case-note", "Сумма округлена для публичного реестра. Точная сумма, документы и код доступа — у оператора дела."));
+    state.appendChild(el("p", "case-note", "Сумма указана точно. Документы и код доступа — у оператора дела."));
   }
 
   function renderLock(r) {

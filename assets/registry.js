@@ -105,6 +105,11 @@
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
   }
 
+  function exact(n) {
+    if (n == null) return "—";
+    return group(Math.round(n)) + " \u20B8";
+  }
+
   function date(iso) {
     if (!iso) return "—";
     return iso.split("-").reverse().join(".");
@@ -198,6 +203,7 @@
     ensure: ensure,
     loadAll: loadAll,
     money: money,
+    exact: exact,
     group: group,
     date: date,
     longDate: longDate,

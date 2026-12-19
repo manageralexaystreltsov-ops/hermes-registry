@@ -77,7 +77,7 @@
     if (!no) return;
     no.textContent = top.n;
     document.getElementById("hc-name").textContent = top.s + " · " + top.c;
-    document.getElementById("hc-sum").textContent = R.money(top.a);
+    document.getElementById("hc-sum").textContent = R.exact(top.a);
     document.getElementById("hc-cap").textContent =
       top.x + " → " + top.p + " · " + R.month(top.y);
 
@@ -101,7 +101,7 @@
     var html = "";
     set.concat(set).forEach(function (p) {
       html += '<span class="ticker-item"><b>' + esc(p.s) + "</b><em>·</em>" +
-        esc(p.c) + "<em>·</em><b>" + R.money(p.a) + "</b><em>·</em>" +
+        esc(p.c) + "<em>·</em><b>" + R.exact(p.a) + "</b><em>·</em>" +
         R.date(p.d) + "</span>";
     });
     box.innerHTML = html;
@@ -158,7 +158,7 @@
     if (!items.length) return;
     function beat() {
       var p = items[Math.floor(Math.random() * Math.min(items.length, 20))];
-      text.innerHTML = "только что выплачено<br><b>" + esc(p.s) + " · " + esc(p.c) + " · " + R.money(p.a) + "</b>";
+      text.innerHTML = "только что выплачено<br><b>" + esc(p.s) + " · " + esc(p.c) + " · " + R.exact(p.a) + "</b>";
       box.classList.add("on");
       setTimeout(function () { box.classList.remove("on"); }, 6500);
       setTimeout(beat, 18000);
@@ -191,7 +191,7 @@
       a.appendChild(cell("no", r.n));
       a.appendChild(cell("who", r.s));
       a.appendChild(cell("city", r.c));
-      a.appendChild(cell("sum", R.money(r.a)));
+      a.appendChild(cell("sum", R.exact(r.a)));
       a.appendChild(st);
       a.appendChild(cell("date", R.date(r.d)));
 
@@ -299,7 +299,7 @@
 
   function openGate(r) {
     current = r;
-    gateCase.textContent = r.n + " · " + r.s + " · " + r.c + " · " + R.money(r.a);
+    gateCase.textContent = r.n + " · " + r.s + " · " + r.c + " · " + R.exact(r.a);
     gateWa.href = R.whatsapp(r.n, "Здравствуйте! Не знаю код доступа к делу " + r.n + " (" + r.s + ").");
     gateWa.target = "_blank";
     gateWa.rel = "noopener";

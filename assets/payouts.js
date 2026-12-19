@@ -57,7 +57,7 @@
       '<span class="ava" style="--bg:' + tone(p.s) + '" aria-hidden="true">' + initials(p.s) + "</span>" +
       '<span class="d">' + R.date(p.d) + "</span>" +
       '<span class="who">' + esc(p.s) + "<small>" + esc(p.c) + "</small></span>" +
-      '<span class="a">' + R.money(p.a) + "</span>" +
+      '<span class="a">' + R.exact(p.a) + "</span>" +
       '<span class="p">' + esc(p.p) + "</span>" +
       "</div>";
   }).join("");
