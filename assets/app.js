@@ -37,12 +37,12 @@
   }
 
   var HC_STAGE = {
-    "Проверка адреса": 0,
-    "Запрос в банк": 1,
-    "Пакет документов": 2,
-    "Согласование выплаты": 3,
-    "Выплачено": 4,
-    "Закрыто": 4
+    "Проверка адреса": 1,
+    "Запрос в банк": 2,
+    "Пакет документов": 3,
+    "Согласование выплаты": 4,
+    "Выплачено": 5,
+    "Закрыто": 5
   };
   var HC_NOTE = {
     "Проверка адреса": "сверяем адрес регистрации и отделение банка",
@@ -54,12 +54,13 @@
   };
 
   function drawHero() {
-    var live = window.REGISTRY_LIVE || [];
-    var work = live.filter(function (x) {
-      return x.st !== "Выплачено" && x.st !== "Закрыто";
+    function open(x) { return x.st !== "Выплачено" && x.st !== "Закрыто"; }
+    var pool = (window.REGISTRY_ADDED || []).filter(function (x) {
+      return open(x) && x.a <= 20000000;
     });
-    if (!work.length) return;
-    var top = work.reduce(function (a, b) { return b.a > a.a ? b : a; }, work[0]);
+    if (!pool.length) pool = (window.REGISTRY_LIVE || []).filter(open);
+    if (!pool.length) return;
+    var top = pool.reduce(function (a, b) { return b.a > a.a ? b : a; }, pool[0]);
 
     var no = document.getElementById("hc-no");
     if (!no) return;
@@ -70,7 +71,7 @@
       top.x + " → " + top.p + " · " + R.month(top.y);
 
     var idx = HC_STAGE[top.st] == null ? 0 : HC_STAGE[top.st];
-    document.querySelector("#hc-bar i").style.width = (20 + idx * 20) + "%";
+    document.querySelector("#hc-bar i").style.width = (idx * 20) + "%";
 
     var stages = document.querySelectorAll("#hc-stages span");
     Array.prototype.forEach.call(stages, function (el, i) {

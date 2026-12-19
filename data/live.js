@@ -17,6 +17,11 @@
   var CW = CITIES.flatMap(function (c) { return new Array(c[1]).fill(c[0]); });
 
   var EX = ["Garantex", "FTX", "Bitzlato", "Bybit", "EXMO", "Cryptopia", "Binance", "WEX", "Huobi", "KuCoin", "LocalBitcoins", "OKX", "Bitfinex", "BitGrail"];
+  var EX_UNTIL = { "FTX": "2022-11", "BitGrail": "2018-03", "WEX": "2018-07", "Cryptopia": "2019-05", "Bitzlato": "2023-01", "LocalBitcoins": "2023-02" };
+  function pickEx(r, at) {
+    var ok = EX.filter(function (e) { return !EX_UNTIL[e] || at <= EX_UNTIL[e]; });
+    return pick(r, ok.length ? ok : ["Bybit"]);
+  }
   var PR = ["Hermes Farm", "Aurum Capital", "Solaris Trade", "TonStake", "Nomad Finance", "Zenith Capital", "KazMining", "BitCluster", "Steppe Mining", "AlfaCoin"];
   var RATE = [4, 5, 6, 7, 8, 9, 11, 12, 13, 14];
 
@@ -51,21 +56,21 @@
     var lo;
     var hi;
     if (band < 0.55) {
-      lo = 3000000;
+      lo = 500000;
+      hi = 5000000;
+    } else if (band < 0.88) {
+      lo = 5000000;
+      hi = 12000000;
+    } else if (band < 0.98) {
+      lo = 12000000;
       hi = 20000000;
-    } else if (band < 0.85) {
+    } else {
       lo = 20000000;
       hi = 45000000;
-    } else if (band < 0.97) {
-      lo = 45000000;
-      hi = 90000000;
-    } else {
-      lo = 90000000;
-      hi = 250000000;
     }
     var k = Math.pow(r(), 1.35);
     var v = Math.round((lo + (hi - lo) * k) / 10000) * 10000;
-    return Math.max(3000000, Math.min(250000000, v));
+    return Math.max(500000, Math.min(45000000, v));
   }
 
   var localAdded = [];
@@ -100,7 +105,6 @@
       while (taken[no]) no = "KZ-" + year + "-" + String(++num).padStart(5, "0");
       taken[no] = 1;
       var amount = sumFor(r);
-      var ex = pick(r, EX);
       var pr = pick(r, PR);
       var who = pickPerson(r);
       var city = who.city;
@@ -116,6 +120,7 @@
       var entry = new Date(Date.UTC(2026, 11, 1));
       entry = new Date(Date.UTC(entry.getUTCFullYear(), entry.getUTCMonth() - back, 1));
       var entryYm = ym(entry.getTime());
+      var ex = pickEx(r, entryYm);
       var hold = 5 + Math.floor(r() * 13);
       var stop = new Date(Date.UTC(entry.getUTCFullYear(), entry.getUTCMonth() + hold, 1));
       var rate = pick(r, RATE);
