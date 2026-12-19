@@ -122,15 +122,33 @@
     showCase(no, rec.st, today, true);
     out.scrollIntoView({ behavior: "smooth", block: "center" });
 
-    var msg = "Новая заявка с сайта.\nИмя: " + name +
-      "\nТелефон: " + pretty(d) +
-      "\nБиржа: " + exchEl.value +
-      "\nСумма: " + (sumEl.value.trim() || "не указана") +
-      "\nНомер дела: " + no;
+    var msg = "<b>Новая заявка с сайта HERMES</b>\n" +
+      "Имя: " + R.tgEscape(name) +
+      "\nТелефон: " + R.tgEscape(pretty(d)) +
+      "\nБиржа: " + R.tgEscape(exchEl.value) +
+      "\nСумма: " + R.tgEscape(sumEl.value.trim() || "не указана") +
+      "\nНомер дела: " + R.tgEscape(no) +
+      "\nИсточник: " + R.tgEscape(location.href);
 
-    var wa = document.createElement("p");
-    wa.style.marginTop = "14px";
-    wa.innerHTML = '<a class="btn" href="' + R.whatsapp("", msg) + '" target="_blank" rel="noopener">отправить оператору в Telegram</a>';
-    out.querySelector(".result").appendChild(wa);
+    var btn = applyForm.querySelector('button[type="submit"]');
+    var status = document.createElement("p");
+    status.style.marginTop = "14px";
+    status.textContent = "отправляем оператору…";
+    out.querySelector(".result").appendChild(status);
+    btn.disabled = true;
+    btn.textContent = "отправляем…";
+
+    R.sendTelegram(msg).then(function () {
+      status.className = "note";
+      status.innerHTML = "Заявка отправлена оператору. Ответ придёт в Telegram — " +
+        '<a href="' + R.telegram("", "Здравствуйте! Я оставил заявку " + no + " на сайте.") + '" target="_blank" rel="noopener">открыть чат с ботом</a>.';
+      btn.textContent = "заявка отправлена";
+    }).catch(function (err) {
+      status.className = "note";
+      status.innerHTML = "Автоотправка не прошла (" + esc(err.message) + "). " +
+        '<a class="btn" style="margin-top:8px" href="' + R.telegram("", msg.replace(/<[^>]+>/g, "")) + '" target="_blank" rel="noopener">отправить в Telegram</a>';
+      btn.disabled = false;
+      btn.textContent = "оставить заявку";
+    });
   });
 })();

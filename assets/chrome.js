@@ -16,12 +16,9 @@
   ];
 
   function contact(text) {
-    if (cfg.tg) {
-      var url = "https://t.me/" + cfg.tg;
-      if (text) url += "?text=" + encodeURIComponent(text);
-      return url;
-    }
-    return "https://wa.me/" + (cfg.wa || "") + "?text=" + encodeURIComponent(text || "Здравствуйте! Пишу по реестру «Гермес».");
+    var url = "https://t.me/" + (cfg.tg || "HermesWorldClientBot");
+    if (text) url += "?text=" + encodeURIComponent(text);
+    return url;
   }
 
   var top = document.getElementById("site-top");

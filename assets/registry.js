@@ -193,14 +193,54 @@
     try { localStorage.removeItem(TRY_KEY + no); } catch (e) {}
   }
 
-  function whatsapp(no, msg) {
+  function telegram(no, msg) {
     var text = msg || (no
       ? "Здравствуйте! Пишу по делу " + no + "."
       : "Здравствуйте! Пишу по реестру «Гермес».");
-    if (cfg.wa) {
-      return "https://wa.me/" + cfg.wa + "?text=" + encodeURIComponent(text);
-    }
-    return "https://t.me/" + (cfg.tg || "") + (no || msg ? "?text=" + encodeURIComponent(text) : "");
+    return "https://t.me/" + (cfg.tg || "") + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+
+  function whatsapp(no, msg) {
+    return telegram(no, msg);
+  }
+
+  function tgEscape(s) {
+    return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
+    });
+  }
+
+  function sendTelegram(text, chatOverride) {
+    var token = cfg.tgToken;
+    var chat = chatOverride || cfg.tgChat;
+    if (!token || !chat) return Promise.reject(new Error("telegram не настроен"));
+    var body = new URLSearchParams({
+      chat_id: chat,
+      text: text,
+      parse_mode: "HTML",
+      disable_web_page_preview: "true"
+    });
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+    return fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: body.toString(),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json();
+    }).then(function (json) {
+      if (!json.ok) throw new Error(json.description || "ошибка Telegram");
+      return json.result;
+    }).catch(function (err) {
+      throw new Error(err && err.name === "AbortError" ? "Telegram не ответил за 12 секунд" : (err.message || "сеть недоступна"));
+    }).then(function (result) {
+      if (timer) clearTimeout(timer);
+      return result;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
   }
 
   function article(slug) {
@@ -249,7 +289,10 @@
     triesLeft: triesLeft,
     fail: fail,
     reset: reset,
+    telegram: telegram,
     whatsapp: whatsapp,
+    tgEscape: tgEscape,
+    sendTelegram: sendTelegram,
     article: article,
     docFor: docFor,
     verifyUrl: verifyUrl,
