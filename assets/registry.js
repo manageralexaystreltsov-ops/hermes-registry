@@ -184,6 +184,12 @@
     return BASE + "verify/?doc=" + encodeURIComponent(docNo);
   }
 
+  function verifyAbs(docNo) {
+    var path = "verify/?doc=" + encodeURIComponent(docNo);
+    if (cfg.site) return "https://" + cfg.site + "/" + path;
+    return new URL(verifyUrl(docNo), location.href).href;
+  }
+
   window.Registry = {
     base: BASE,
     meta: meta,
@@ -202,6 +208,7 @@
     whatsapp: whatsapp,
     article: article,
     docFor: docFor,
-    verifyUrl: verifyUrl
+    verifyUrl: verifyUrl,
+    verifyAbs: verifyAbs
   };
 })();

@@ -172,7 +172,7 @@
 
     var qrSrc = "";
     if (doc) {
-      var abs = new URL("../verify/?doc=" + encodeURIComponent(doc.no), location.href).href;
+      var abs = R.verifyAbs(doc.no);
       qrSrc = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=" + encodeURIComponent(abs);
     }
     var qr = document.createElement("img");
@@ -194,7 +194,7 @@
     var note = el("div", "doc-card");
     note.style.marginTop = "14px";
     note.appendChild(el("div", "doc-type", "этапы и оплата"));
-    note.appendChild(el("p", null, "Оплата этапа — после согласования суммы. Комиссия удерживается только из выплаты, предоплата за проверку не берётся."));
+    note.appendChild(el("p", null, "Проверка — бесплатно. Сервисные этапы оплачиваются по мере прохождения по смете из соглашения; комиссия успеха удерживается только из выплаты."));
     note.appendChild(link("doc-link", "условия в оферте", "../legal/"));
     docs.appendChild(note);
 

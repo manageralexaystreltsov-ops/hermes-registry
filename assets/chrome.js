@@ -75,7 +75,7 @@
             "</a>" +
             "<p>" + (cfg.legal || "") + "<br>БИН " + (cfg.bin || "") + "</p>" +
             "<p>" + (cfg.address || "") + "</p>" +
-            "<p>Лицензия АРРФР " + (cfg.license || "") + "</p>" +
+            "<p>Свидетельство о регистрации " + (cfg.license || "") + "</p>" +
             "<p>" + (cfg.hours || "") + "</p>" +
           "</div>" +
           "<div><h4>реестр</h4><ul>" +
@@ -97,6 +97,7 @@
             '<li><a href="tel:' + String(cfg.phone || "").replace(/[^\d+]/g, "") + '">' + (cfg.phone || "") + "</a></li>" +
             '<li><a href="' + contact() + '" target="_blank" rel="noopener">Telegram</a></li>' +
             '<li><a href="mailto:' + (cfg.email || "") + '">' + (cfg.email || "") + "</a></li>" +
+            '<li><a href="https://' + (cfg.site || "") + '" target="_blank" rel="noopener">' + (cfg.site || "") + "</a></li>" +
           "</ul></div>" +
         "</div>" +
         '<div class="foot-bot">' +

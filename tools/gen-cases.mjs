@@ -222,7 +222,7 @@ function makeFake() {
   let status = statusFor(age);
   let payout = null;
   if (status === STATUS.paid || status === STATUS.closed) {
-    const term = Math.round(14 + 44 * Math.pow(rand(), 1.6));
+    const term = Math.round(62 + 58 * Math.pow(rand(), 1.5));
     const at = day(date) + term * DAY;
     if (at <= T1) payout = iso(at);
     else status = STATUS.approve;
@@ -298,7 +298,7 @@ function tunePayouts(list, target) {
   if (win.length >= target) return;
 
   const pool = list.filter(
-    (c) => !c.payout && day(c.date) >= T1 - 90 * DAY && day(c.date) + 20 * DAY <= T1
+    (c) => !c.payout && day(c.date) >= T1 - 90 * DAY && day(c.date) + 62 * DAY <= T1
   );
   for (let i = pool.length - 1; i > 0; i--) {
     const j = int(0, i);
@@ -306,7 +306,7 @@ function tunePayouts(list, target) {
   }
   for (const c of pool) {
     if (win.length >= target) break;
-    const from = Math.max(day(c.date) + 20 * DAY, monthFloor);
+    const from = Math.max(day(c.date) + 62 * DAY, monthFloor);
     const at = from + Math.round(rand() * ((T1 - from) / DAY)) * DAY;
     c.payout = iso(at);
     c.status = STATUS.paid;

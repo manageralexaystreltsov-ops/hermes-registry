@@ -75,9 +75,9 @@
       var name = pick(r, NAMES);
       var age = d;
       var st;
-      if (age <= 3) st = r() < 0.6 ? "Проверка адреса" : "Запрос в банк";
-      else if (age <= 12) st = r() < 0.55 ? "Пакет документов" : "Согласование выплаты";
-      else if (age <= 22) st = r() < 0.6 ? "Согласование выплаты" : "Выплачено";
+      if (age <= 7) st = r() < 0.6 ? "Проверка адреса" : "Запрос в банк";
+      else if (age <= 28) st = r() < 0.55 ? "Пакет документов" : "Согласование выплаты";
+      else if (age <= 60) st = "Согласование выплаты";
       else st = r() < 0.55 ? "Выплачено" : "Закрыто";
 
       var back = 8 + Math.floor(r() * 20);
@@ -146,7 +146,7 @@
 
   var S = window.REGISTRY_STATS || {};
   if (!S.cases) S.cases = (window.REGISTRY_META && window.REGISTRY_META.total) || 1240;
-  if (!S.returned) S.returned = 77297090000;
+  if (!S.returned) S.returned = 68003260000;
   if (!S.payoutsTotal) S.payoutsTotal = 261;
   if (!S.paid30sum) S.paid30sum = 0;
   var liveSum = 0;
@@ -159,7 +159,7 @@
   (window.REGISTRY_ADDED || []).concat(localAdded).forEach(function (x) { if (x && x.n) addedByNo[x.n] = 1; });
   S.cases = S.cases + added + Object.keys(addedByNo).length;
   S.payouts30 = merged.length || S.payouts30;
-  S.avgTerm = 28 + (dayHash % 6);
+  S.avgTerm = 81 + (dayHash % 4);
   S.returned = (S.returned || 0) + Math.round(liveSum * 0.92);
   S.paid30sum = (S.paid30sum || 0) + paySum;
   window.REGISTRY_STATS = S;
