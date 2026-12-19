@@ -1,6 +1,12 @@
 name: tg-relay
 
 on:
+  push:
+    paths:
+      - assets/config.js
+      - data/tg-state.json
+      - tools/tg-relay.mjs
+      - .github/workflows/tg-relay.yml
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
