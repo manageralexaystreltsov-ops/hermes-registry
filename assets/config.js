@@ -8,6 +8,7 @@ window.HERMES = {
   tg: "HermesWorldClientBot",
   tgToken: "8764740785:AAFZzyLNz4_P0BVmSxbWXMyA-sxpdzhhiRw",
   tgChat: "@hermesBos",
+  tgOwner: "hermesBos",
   email: "info@hermesworld.duckdns.org",
   site: "hermesworld.duckdns.org",
   jurisdiction: "Управление государственных доходов по Бостандыкскому району г. Алматы",

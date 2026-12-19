@@ -31,6 +31,11 @@ function destination() {
   return m ? m[1] : "";
 }
 
+function ownerName() {
+  const m = configText().match(/tgOwner:\s*"([^"]*)"/);
+  return m ? m[1].replace(/^@/, "").toLowerCase() : "";
+}
+
 function setDestination(id) {
   const src = configText();
   if (!/tgChat:\s*"[^"]*"/.test(src)) return false;
@@ -64,6 +69,7 @@ if (!updates.length) {
 
 let dest = destination();
 let discovered = false;
+let destPrivate = false;
 
 for (const u of updates) {
   const m = u.my_chat_member;
@@ -74,11 +80,31 @@ for (const u of updates) {
     console.log("bot added to", id, m.chat.title || "");
     if (!/^-?\d+$/.test(dest) || dest !== id) {
       dest = id;
+      destPrivate = false;
       discovered = true;
       if (setDestination(id)) {
         dirty = true;
         console.log("config tgChat ->", id);
       }
+    }
+  }
+}
+
+if (!/^-?\d+$/.test(dest)) {
+  const owner = ownerName();
+  const own = owner && updates.find((u) => {
+    const msg = u.message;
+    return msg && msg.chat.type === "private" && msg.from && String(msg.from.username || "").toLowerCase() === owner;
+  });
+  if (own) {
+    const id = String(own.message.chat.id);
+    console.log("operator chat", id);
+    dest = id;
+    destPrivate = true;
+    discovered = true;
+    if (setDestination(id)) {
+      dirty = true;
+      console.log("config tgChat ->", id);
     }
   }
 }
@@ -93,7 +119,7 @@ if (discovered && !DRY) {
   await api("sendMessage", {
     chat_id: dest,
     text:
-      "✅ <b>Группа подключена к HERMES</b>\n" +
+      (destPrivate ? "✅ <b>Чат оператора подключён к HERMES</b>" : "✅ <b>Группа подключена к HERMES</b>") + "\n" +
       "chat_id: <code>" + dest + "</code>\n\n" +
       "Сюда будут приходить заявки с сайта и сообщения клиентов боту.\n" +
       "Чтобы ответить клиенту — нажмите «Ответить» на его сообщении и отправьте текст: ответ уйдёт клиенту в Telegram.",
@@ -104,6 +130,7 @@ if (discovered && !DRY) {
 for (const u of updates) {
   const msg = u.message;
   if (!msg || msg.chat.type !== "private") continue;
+  if (String(msg.chat.id) === dest) continue;
   const from = [msg.from && msg.from.first_name, msg.from && msg.from.last_name].filter(Boolean).join(" ") || "клиент";
   const uname = msg.from && msg.from.username ? " · @" + msg.from.username : "";
   const text = msg.text || msg.caption || "[вложение]";
