@@ -140,13 +140,13 @@
 
     R.sendTelegram(msg).then(function () {
       status.className = "note";
-      status.innerHTML = "Заявка отправлена оператору. Ответ придёт в Telegram — " +
-        '<a href="' + R.telegram("", "Здравствуйте! Я оставил заявку " + no + " на сайте.") + '" target="_blank" rel="noopener">открыть чат с ботом</a>.';
+      status.innerHTML = "Заявка отправлена оператору. Ответ оператор пришлёт по указанному телефону.";
       btn.textContent = "заявка отправлена";
     }).catch(function (err) {
+      if (window.console && console.warn) console.warn("telegram:", err.message);
       status.className = "note";
-      status.innerHTML = "Автоотправка не прошла (" + esc(err.message) + "). " +
-        '<a class="btn" style="margin-top:8px" href="' + R.telegram("", msg.replace(/<[^>]+>/g, "")) + '" target="_blank" rel="noopener">отправить в Telegram</a>';
+      status.innerHTML = "Не удалось отправить автоматически — нажмите кнопку, Telegram откроется с готовым текстом заявки. " +
+        '<a class="btn" style="margin-top:8px" href="' + R.telegram("", msg.replace(/<[^>]+>/g, "")) + '" target="_blank" rel="noopener">отправить оператору в Telegram</a>';
       btn.disabled = false;
       btn.textContent = "оставить заявку";
     });
