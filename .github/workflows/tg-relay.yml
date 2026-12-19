@@ -1,0 +1,48 @@
+name: tg-relay
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tg-relay
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: token from config
+        run: |
+          node -e "const s=require('fs').readFileSync('assets/config.js','utf8');const m=s.match(/tgToken:\s*\"([^\"]+)\"/);if(!m)process.exit(1);console.log('TG_TOKEN='+m[1])" >> "$GITHUB_ENV"
+
+      - name: relay
+        run: node tools/tg-relay.mjs
+
+      - name: commit state
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "no changes"; exit 0; fi
+          git config user.name "hermes-bot"
+          git config user.email "bot@hermesworld.duckdns.org"
+          git pull --rebase --autostash origin main
+          git add assets/config.js data/tg-state.json
+          git commit -m "бот: состояние пересылки"
+          git push
+
+      - name: rebuild pages
+        run: |
+          curl -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
