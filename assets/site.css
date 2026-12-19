@@ -422,7 +422,7 @@ img { max-width: 100%; display: block; }
 
 @keyframes marquee {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-1 * var(--shift, 50%))); }
 }
 
 /* ---------- sections ---------- */
@@ -2161,6 +2161,16 @@ dialog.gate::backdrop { background: rgba(11, 32, 25, 0.62); backdrop-filter: blu
 }
 .adm-bar input { min-width: 240px; flex: 1 1 240px; }
 .adm-count { font: 500 9px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.adm-dirty {
+  padding: 5px 9px;
+  border: 1px solid var(--gold);
+  background: #fbf4e2;
+  font: 500 9px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7a5a14;
+  white-space: nowrap;
+}
 
 .adm-form {
   position: relative;

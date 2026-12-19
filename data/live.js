@@ -47,15 +47,45 @@
     return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2);
   }
   function sumFor(r) {
-    var k = Math.pow(r(), 1.7);
-    var v = Math.round((1000000 + k * 3700000000) / 100000) * 100000;
-    return Math.max(1000000, Math.min(3900000000, v));
+    var band = r();
+    var lo;
+    var hi;
+    if (band < 0.55) {
+      lo = 3000000;
+      hi = 20000000;
+    } else if (band < 0.85) {
+      lo = 20000000;
+      hi = 45000000;
+    } else if (band < 0.97) {
+      lo = 45000000;
+      hi = 90000000;
+    } else {
+      lo = 90000000;
+      hi = 250000000;
+    }
+    var k = Math.pow(r(), 1.35);
+    var v = Math.round((lo + (hi - lo) * k) / 10000) * 10000;
+    return Math.max(3000000, Math.min(250000000, v));
   }
 
   var localAdded = [];
   try { localAdded = JSON.parse(localStorage.getItem("hermes.added") || "[]") || []; } catch (e) {}
   var taken = {};
   (window.REGISTRY_ADDED || []).concat(localAdded).forEach(function (x) { if (x && x.n) taken[x.n] = 1; });
+
+  var START = (window.REGISTRY_META && window.REGISTRY_META.lastNo) || 45616;
+
+  var usedPairs = {};
+  function pickPerson(r) {
+    var name = pick(r, NAMES);
+    var city = pick(r, CW);
+    for (var t = 0; t < 100 && usedPairs[name + "|" + city]; t++) {
+      name = pick(r, NAMES);
+      city = pick(r, CW);
+    }
+    usedPairs[name + "|" + city] = 1;
+    return { name: name, city: city };
+  }
 
   var cases = [];
   var added = 0;
@@ -64,15 +94,17 @@
     var r = rng(hash("case:" + iso(ts)));
     var n = r() < 0.55 ? 2 : 1;
     for (var j = 0; j < n; j++) {
-      var num = 45616 + (DAYS - d) * 3 + j;
-      var no = "KZ-2026-" + String(num).padStart(5, "0");
-      while (taken[no]) no = "KZ-2026-" + String(++num).padStart(5, "0");
+      var year = new Date(ts).getUTCFullYear();
+      var num = START + (DAYS - d) * 3 + j;
+      var no = "KZ-" + year + "-" + String(num).padStart(5, "0");
+      while (taken[no]) no = "KZ-" + year + "-" + String(++num).padStart(5, "0");
       taken[no] = 1;
       var amount = sumFor(r);
       var ex = pick(r, EX);
       var pr = pick(r, PR);
-      var city = pick(r, CW);
-      var name = pick(r, NAMES);
+      var who = pickPerson(r);
+      var city = who.city;
+      var name = who.name;
       var age = d;
       var st;
       if (age <= 7) st = r() < 0.6 ? "Проверка адреса" : "Запрос в банк";
@@ -119,15 +151,31 @@
     return "дело закрыто, претензий нет";
   }
 
+  var payPairs = {};
+  if (window.REGISTRY_PAYOUTS) {
+    (window.REGISTRY_PAYOUTS.items || []).forEach(function (x) { payPairs[x.s + "|" + x.c] = 1; });
+  }
+  function payPerson(r) {
+    var name = pick(r, NAMES);
+    var city = pick(r, CW);
+    for (var t = 0; t < 100 && payPairs[name + "|" + city]; t++) {
+      name = pick(r, NAMES);
+      city = pick(r, CW);
+    }
+    payPairs[name + "|" + city] = 1;
+    return { name: name, city: city };
+  }
+
   var payouts = [];
   for (var p = 0; p <= 19; p++) {
     var pts = TODAY - p * DAY;
     var pr2 = rng(hash("pay:" + iso(pts)));
     var cnt = pr2() < 0.75 ? 2 : 1;
     for (var q = 0; q < cnt; q++) {
+      var who2 = payPerson(pr2);
       payouts.push({
-        s: pick(pr2, NAMES),
-        c: pick(pr2, CW),
+        s: who2.name,
+        c: who2.city,
         a: sumFor(pr2),
         d: iso(pts),
         p: pick(pr2, PR)
@@ -140,28 +188,45 @@
   var merged = [];
   if (window.REGISTRY_PAYOUTS) {
     var base = window.REGISTRY_PAYOUTS.items || [];
-    merged = base.concat(payouts).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }).slice(0, 40);
+    var seen = {};
+    merged = base.concat(payouts)
+      .sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; })
+      .filter(function (x) {
+        var k = x.s + "|" + x.c;
+        if (seen[k]) return false;
+        seen[k] = 1;
+        return true;
+      })
+      .slice(0, 40);
     window.REGISTRY_PAYOUTS = { generated: iso(TODAY), items: merged };
   }
 
   var S = window.REGISTRY_STATS || {};
   if (!S.cases) S.cases = (window.REGISTRY_META && window.REGISTRY_META.total) || 1240;
-  if (!S.returned) S.returned = 68003260000;
-  if (!S.payoutsTotal) S.payoutsTotal = 261;
+  if (!S.returned) S.returned = 0;
+  if (!S.payoutsTotal) S.payoutsTotal = 0;
   if (!S.paid30sum) S.paid30sum = 0;
+  if (!S.avgTerm) S.avgTerm = 84;
   var liveSum = 0;
-  cases.forEach(function (c) { if (c.st === "Выплачено" || c.st === "Закрыто") liveSum += c.a; });
+  var livePaid = 0;
+  cases.forEach(function (c) {
+    if (c.st === "Выплачено" || c.st === "Закрыто") {
+      liveSum += c.a;
+      livePaid++;
+    }
+  });
+  var monthFloor = TODAY - 29 * DAY;
+  var recent = merged.filter(function (x) { return Date.parse(x.d + "T00:00:00Z") >= monthFloor; });
   var paySum = 0;
-  merged.forEach(function (x) { paySum += x.a; });
-  var dayHash = hash("day:" + iso(TODAY));
+  recent.forEach(function (x) { paySum += x.a; });
 
   var addedByNo = {};
   (window.REGISTRY_ADDED || []).concat(localAdded).forEach(function (x) { if (x && x.n) addedByNo[x.n] = 1; });
   S.cases = S.cases + added + Object.keys(addedByNo).length;
-  S.payouts30 = merged.length || S.payouts30;
-  S.avgTerm = 81 + (dayHash % 4);
-  S.returned = (S.returned || 0) + Math.round(liveSum * 0.92);
-  S.paid30sum = (S.paid30sum || 0) + paySum;
+  S.payouts30 = recent.length;
+  S.returned = (S.returned || 0) + liveSum;
+  S.payoutsTotal = (S.payoutsTotal || 0) + livePaid;
+  S.paid30sum = paySum;
   window.REGISTRY_STATS = S;
 
   function paintAll(sel, text) {

@@ -16,7 +16,7 @@ const CFG = {
   chunkSize: 500,
   seed: 20261218,
   firstNo: 43100,
-  from: "2025-09-01",
+  from: "2023-10-01",
   to: "2026-12-18",
   feed: 40,
   month: 30,
@@ -96,6 +96,7 @@ const CITIES = [
 ];
 
 const CITY_POOL = CITIES.flatMap(([city, weight]) => Array(weight).fill(city));
+const usedPairs = new Set();
 
 const EXCHANGES = [
   { n: "Garantex", s: "garantex-freeze" },
@@ -168,9 +169,24 @@ function money(n) {
 }
 
 function amount() {
-  if (rand() < 0.06) return int(1000, 4200) * 1e6 + int(0, 99999);
-  const k = Math.pow(rand(), 1.9);
-  return Math.round(1e6 + 299e6 * k) + int(0, 9999);
+  const r = rand();
+  let lo;
+  let hi;
+  if (r < 0.55) {
+    lo = 3e6;
+    hi = 20e6;
+  } else if (r < 0.85) {
+    lo = 20e6;
+    hi = 45e6;
+  } else if (r < 0.97) {
+    lo = 45e6;
+    hi = 90e6;
+  } else {
+    lo = 90e6;
+    hi = 250e6;
+  }
+  const k = Math.pow(rand(), 1.35);
+  return Math.round(lo + (hi - lo) * k) + int(0, 9999);
 }
 
 function displayOf(a) {
@@ -215,7 +231,14 @@ function storyOf(c, ex, pr, rate) {
 function makeFake() {
   const age = Math.pow(rand(), 0.62);
   const date = iso(T0 + Math.round((T1 - T0) * age));
-  const p = person();
+  let city;
+  let p;
+  for (let tries = 0; tries < 500; tries++) {
+    city = pick(CITY_POOL);
+    p = person();
+    if (!usedPairs.has(p.name + "|" + city)) break;
+  }
+  usedPairs.add(p.name + "|" + city);
   const ex = pick(EXCHANGES);
   const pr = pick(PROJECTS);
   const exact = amount();
@@ -229,7 +252,7 @@ function makeFake() {
   }
   const c = {
     ...p,
-    city: pick(CITY_POOL),
+    city,
     amount: exact,
     status,
     date,
@@ -277,6 +300,7 @@ const real = loadReal();
 for (const c of real) {
   if (!STATUS_KEYS.includes(c.status)) throw new Error("real-cases.json: неизвестный статус " + c.status);
   if (c.amount < 1e6) throw new Error("реальное дело меньше миллиона: " + c.no);
+  usedPairs.add(c.name + "|" + c.city);
 }
 
 const cases = [...real];
@@ -433,6 +457,7 @@ writeFileSync(
     total: publicRecords.length,
     chunkSize: CFG.chunkSize,
     generated: CFG.to,
+    lastNo: counter,
     chunks: chunks.map((c, i) => ({
       file: `cases-${i + 1}.js`,
       from: i * CFG.chunkSize + 1,
@@ -479,6 +504,14 @@ for (const c of admin.cases) {
   if (c.status === STATUS.paid && !c.payout) fail("Выплачено без выплаты: " + c.no);
   if (c.payout && day(c.payout) > T1) fail("выплата в будущем: " + c.no);
   if (c.amount < 1e6) fail("точная сумма меньше миллиона: " + c.no);
+  if (!c.real && c.amount >= 1e9) fail("сгенерированная сумма миллиард и выше: " + c.no);
+}
+
+const pairs = new Set();
+for (const c of admin.cases) {
+  const key = c.name + "|" + c.city;
+  if (pairs.has(key)) fail("дубль пары имя+город: " + key);
+  pairs.add(key);
 }
 
 const json = JSON.stringify(publicRecords);

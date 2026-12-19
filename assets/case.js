@@ -236,6 +236,12 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var wait = R.blocked(r.n);
+      if (wait) {
+        err.textContent = "слишком много попыток, подождите " + (wait >= 60000 ? Math.ceil(wait / 60000) + " мин" : Math.ceil(wait / 1000) + " сек");
+        err.hidden = false;
+        return;
+      }
       var code = input.value.replace(/\D/g, "");
       if (code.length !== 4) {
         err.textContent = "код состоит из 4 цифр";
@@ -243,10 +249,16 @@
         return;
       }
       if (codeHash(r.n, code) === r.h) {
+        R.reset(r.n);
         R.grant(r.n);
         render(r);
       } else {
-        err.textContent = "проверьте код, он в сообщении оператора";
+        var res = R.fail(r.n);
+        if (res.blocked) {
+          err.textContent = "попытки закончились, подождите " + (res.blocked >= 60000 ? Math.ceil(res.blocked / 60000) + " мин" : Math.ceil(res.blocked / 1000) + " сек");
+        } else {
+          err.textContent = "неверный код, осталось " + res.left + " попыток";
+        }
         err.hidden = false;
         input.select();
       }

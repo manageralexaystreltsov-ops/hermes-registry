@@ -141,6 +141,7 @@
   function statusClass(st) { return CLASS[st] || "s-new"; }
 
   var TTL = 30 * 24 * 60 * 60 * 1000;
+  var TRY_KEY = "rc.try.";
 
   function key(no) { return "rc.acc." + no; }
 
@@ -159,14 +160,47 @@
     } catch (e) {}
   }
 
+  function tryState(no) {
+    var v = localJSON(TRY_KEY + no, null);
+    return v && typeof v === "object" ? v : { f: 0, u: 0 };
+  }
+
+  function blocked(no) {
+    var s = tryState(no);
+    return Math.max(0, (s.u || 0) - Date.now());
+  }
+
+  function triesLeft(no) {
+    if (blocked(no)) return 0;
+    var s = tryState(no);
+    return 5 - ((s.f || 0) % 5);
+  }
+
+  function fail(no) {
+    var s = tryState(no);
+    var now = Date.now();
+    if (s.u && s.u <= now) s.u = 0;
+    s.f = (s.f || 0) + 1;
+    if (s.f % 5 === 0) {
+      var step = Math.floor(s.f / 5) - 1;
+      s.u = now + Math.min(86400, 60 * Math.pow(5, step)) * 1000;
+    }
+    try { localStorage.setItem(TRY_KEY + no, JSON.stringify(s)); } catch (e) {}
+    return { left: s.f % 5 === 0 ? 0 : 5 - (s.f % 5), blocked: blocked(no) };
+  }
+
+  function reset(no) {
+    try { localStorage.removeItem(TRY_KEY + no); } catch (e) {}
+  }
+
   function whatsapp(no, msg) {
     var text = msg || (no
       ? "Здравствуйте! Пишу по делу " + no + "."
       : "Здравствуйте! Пишу по реестру «Гермес».");
-    if (cfg.tg) {
-      return "https://t.me/" + cfg.tg + (no || msg ? "?text=" + encodeURIComponent(text) : "");
+    if (cfg.wa) {
+      return "https://wa.me/" + cfg.wa + "?text=" + encodeURIComponent(text);
     }
-    return "https://wa.me/" + (cfg.wa || "") + "?text=" + encodeURIComponent(text);
+    return "https://t.me/" + (cfg.tg || "") + (no || msg ? "?text=" + encodeURIComponent(text) : "");
   }
 
   function article(slug) {
@@ -211,6 +245,10 @@
     statusClass: statusClass,
     hasAccess: hasAccess,
     grant: grant,
+    blocked: blocked,
+    triesLeft: triesLeft,
+    fail: fail,
+    reset: reset,
     whatsapp: whatsapp,
     article: article,
     docFor: docFor,

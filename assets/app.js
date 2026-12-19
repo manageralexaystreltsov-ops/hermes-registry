@@ -31,20 +31,8 @@
     Array.prototype.forEach.call(nodes, function (el) {
       var target = s[el.getAttribute("data-stat")];
       if (target == null) { el.textContent = "—"; return; }
-      var format = el.getAttribute("data-format");
-      var start = null;
-      var DUR = 1500;
-
-      function frame(ts) {
-        if (!start) start = ts;
-        var k = Math.min(1, (ts - start) / DUR);
-        var eased = 1 - Math.pow(1 - k, 3);
-        var v = target * eased;
-        if (format === "money") el.textContent = R.money(v);
-        else el.textContent = R.group(Math.round(v));
-        if (k < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
+      if (el.getAttribute("data-format") === "money") el.textContent = R.money(target);
+      else el.textContent = R.group(Math.round(target));
     });
   }
 
@@ -93,18 +81,34 @@
     document.getElementById("hc-pay").innerHTML = "<i></i> " + esc(HC_NOTE[top.st] || "дело в работе");
   }
 
-  function drawTicker() {    var box = document.getElementById("ticker");
+  function drawTicker() {
+    var box = document.getElementById("ticker");
     if (!box) return;
     var items = (window.REGISTRY_PAYOUTS || {}).items || [];
     if (!items.length) return;
-    var set = items.slice(0, 14);
-    var html = "";
-    set.concat(set).forEach(function (p) {
-      html += '<span class="ticker-item"><b>' + esc(p.s) + "</b><em>·</em>" +
+    var seen = {};
+    var picks = [];
+    items.forEach(function (p) {
+      var k = p.s + "|" + p.c;
+      if (seen[k] || picks.length >= 28) return;
+      seen[k] = 1;
+      picks.push(p);
+    });
+    if (picks.length < 2) return;
+    var half = Math.ceil(picks.length / 2);
+    function render(p) {
+      return '<span class="ticker-item"><b>' + esc(p.s) + "</b><em>·</em>" +
         esc(p.c) + "<em>·</em><b>" + R.exact(p.a) + "</b><em>·</em>" +
         R.date(p.d) + "</span>";
+    }
+    box.innerHTML = picks.slice(0, half).map(render).join("") + picks.slice(half).map(render).join("");
+    requestAnimationFrame(function () {
+      var w = 0;
+      for (var i = 0; i < half && i < box.children.length; i++) {
+        w += box.children[i].getBoundingClientRect().width;
+      }
+      if (w > 0) box.style.setProperty("--shift", w + "px");
     });
-    box.innerHTML = html;
   }
 
   function esc(s) {
@@ -311,6 +315,12 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    var wait = R.blocked(current.n);
+    if (wait) {
+      errEl.textContent = "слишком много попыток, подождите " + (wait >= 60000 ? Math.ceil(wait / 60000) + " мин" : Math.ceil(wait / 1000) + " сек");
+      errEl.hidden = false;
+      return;
+    }
     var code = codeInput.value.replace(/\D/g, "");
     if (code.length !== 4) {
       errEl.textContent = "код состоит из 4 цифр";
@@ -318,10 +328,16 @@
       return;
     }
     if (codeHash(current.n, code) === current.h) {
+      R.reset(current.n);
       R.grant(current.n);
       location.href = "case/?no=" + encodeURIComponent(current.n);
     } else {
-      errEl.textContent = "проверьте код, он в сообщении оператора";
+      var res = R.fail(current.n);
+      if (res.blocked) {
+        errEl.textContent = "попытки закончились, подождите " + (res.blocked >= 60000 ? Math.ceil(res.blocked / 60000) + " мин" : Math.ceil(res.blocked / 1000) + " сек");
+      } else {
+        errEl.textContent = "неверный код, осталось " + res.left + " попыток";
+      }
       errEl.hidden = false;
       codeInput.select();
     }

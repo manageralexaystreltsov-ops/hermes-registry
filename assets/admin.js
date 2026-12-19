@@ -21,6 +21,7 @@
   var notes = mergeMap(STATE.notes, readJSON(NOTES, {}));
   var pins = mergeMap(STATE.pins, readJSON(PINS, {}));
   var stateUpdated = STATE.updated || readJSON("hermes.state.updated", "");
+  var CODES = {};
   var editing = null;
   var page = 1;
   var q = "";
@@ -73,7 +74,10 @@
   function persist(sync, bump) {
     window.REGISTRY_ADDED = ADDED;
     window.REGISTRY_PATCH = PATCH;
-    if (bump !== false) stateUpdated = new Date().toISOString();
+    if (bump !== false) {
+      stateUpdated = new Date().toISOString();
+      setDirty(true);
+    }
     try {
       localStorage.setItem("hermes.added", JSON.stringify(ADDED));
       localStorage.setItem("hermes.patch", JSON.stringify(PATCH));
@@ -94,7 +98,22 @@
     box.hidden = false;
     all = R.cases();
     render();
+    loadCodes();
     refreshFromGh();
+  }
+
+  function loadCodes() {
+    fetch("../data/admin.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.cases) return;
+        j.cases.forEach(function (x) {
+          if (x.no && x.code) CODES[x.no] = String(x.code);
+        });
+        if (editing) $("adm-form-hint").textContent = "текущий код: " + codeOf(editing) +
+          " — введите другой, чтобы сменить";
+      })
+      .catch(function () {});
   }
 
   $("gate-form").addEventListener("submit", function (e) {
@@ -173,7 +192,10 @@
   fillSelect($("f-pr"), PR);
 
   function codeOf(item) {
-    return String(pins[item.n] || "").replace(/\D/g, "") || codeFromSum(item.a);
+    var pin = String(pins[item.n] || "").replace(/\D/g, "");
+    if (pin) return pin;
+    if (CODES[item.n]) return CODES[item.n];
+    return codeFromSum(item.a);
   }
 
   function linkOf(no) {
@@ -253,6 +275,15 @@
     };
     if (!v.s || !v.c) { msg("имя и город обязательны", true); return; }
     if (!v.o) v.o = template(v);
+
+    if (!editing) {
+      var twin = all.filter(function (x) {
+        return String(x.s || "").trim().toLowerCase() === v.s.toLowerCase() &&
+          String(x.c || "").trim().toLowerCase() === v.c.toLowerCase();
+      })[0];
+      if (twin && !confirm("Похожее дело уже есть: " + twin.n + " — " + twin.s + ", " + twin.c +
+        ". Добавить ещё одно?")) return;
+    }
 
     var i = ADDED.findIndex(function (x) { return x.n === no; });
     if (i >= 0) ADDED[i] = Object.assign({}, ADDED[i], v, { n: no });
@@ -409,6 +440,33 @@
     el.className = "adm-msg" + (bad ? " bad" : "");
   }
 
+  function setDirty(on, text) {
+    var el = $("adm-dirty");
+    if (!el) return;
+    el.hidden = !on;
+    el.textContent = text || "не опубликовано";
+  }
+
+  function download(name, text, mime) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: mime || "text/javascript;charset=utf-8" }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function backupText() {
+    return JSON.stringify({
+      saved: new Date().toISOString(),
+      added: ADDED,
+      patch: PATCH,
+      notes: notes,
+      pins: pins
+    }, null, 2);
+  }
+
   function addedText() {
     return "// дела, добавленные из админки: руками не править, файл перезаписывает /admin/\n" +
       "window.REGISTRY_ADDED=" + JSON.stringify(ADDED) + ";\n";
@@ -542,15 +600,18 @@
     }
     if (syncing) { pendingSync = true; return Promise.resolve(false); }
     syncing = true;
+    setDirty(true, "публикую…");
     msg("сохраняю в GitHub…", false);
     var m = "админка: " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
     return pushAll(m).then(function () {
       syncing = false;
+      setDirty(false);
       msg("сохранено в GitHub · сайт обновится через минуту", false);
       if (pendingSync) { pendingSync = false; scheduleSync(); }
       return true;
     }).catch(function (e) {
       syncing = false;
+      setDirty(true);
       msg("ошибка GitHub: " + e.message + " · данные остались в браузере", true);
       return false;
     });
@@ -609,18 +670,14 @@
   $("gh-push").addEventListener("click", function () {
     saveGh();
     persist(false);
+    download("hermes-backup-" + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".json",
+      backupText(), "application/json;charset=utf-8");
     syncNow(false);
   });
 
   $("gh-dl").addEventListener("click", function () {
     [["cases-added.js", addedText()], ["cases-patch.js", patchText()], ["admin-state.js", stateText()]].forEach(function (f) {
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([f[1]], { type: "text/javascript;charset=utf-8" }));
-      a.download = f[0];
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      download(f[0], f[1]);
     });
     msg("файлы скачаны — замените их в data/ через сайт GitHub", false);
   });
