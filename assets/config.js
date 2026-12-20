@@ -7,7 +7,7 @@ window.HERMES = {
   wa: "77015550712",
   tg: "HermesWorldClientBot",
   tgToken: "8764740785:AAFZzyLNz4_P0BVmSxbWXMyA-sxpdzhhiRw",
-  tgChat: "@hermesBos",
+  tgChat: "-5227657885",
   tgOwner: "hermesBos",
   email: "info@hermesworld.duckdns.org",
   site: "hermesworld.duckdns.org",
